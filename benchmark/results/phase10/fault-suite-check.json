@@ -1,0 +1,56 @@
+{
+  "metrics": {
+    "cases": 10,
+    "decided": 10,
+    "fixture_expectations_met": 10,
+    "true_positives": 7,
+    "true_negatives": 2,
+    "false_positives": 0,
+    "false_negatives": 1,
+    "accuracy": 0.9,
+    "recall": 0.875,
+    "precision": 1.0
+  },
+  "cases": [
+    {
+      "id": "edge-baseline",
+      "status": "equivalent_for_tested_input"
+    },
+    {
+      "id": "nominal-baseline",
+      "status": "equivalent_for_tested_input"
+    },
+    {
+      "id": "edge-filter_operator",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "edge-missing_transformation",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "edge-join_condition",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "edge-aggregation",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "edge-type_conversion",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "edge-missing_column",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "edge-null_handling",
+      "status": "not_equivalent"
+    },
+    {
+      "id": "nominal-missing_transformation",
+      "status": "equivalent_for_tested_input"
+    }
+  ]
+}

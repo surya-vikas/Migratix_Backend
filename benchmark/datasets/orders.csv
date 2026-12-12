@@ -1,0 +1,8 @@
+region,status,amount
+east,completed,12.5
+east,completed,3.25
+east,cancelled,100
+east,completed,
+west,completed,7.5
+west,completed,7.5
+south,pending,6

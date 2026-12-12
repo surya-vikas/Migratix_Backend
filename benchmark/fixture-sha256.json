@@ -1,0 +1,21 @@
+{
+  "benchmark/datasets/accounts.json": "a0ea6244310f563cfb46e178c142df540501dfd5542605d40ea42db23f66b6e8",
+  "benchmark/datasets/customers.json": "55a3b32fed9db78d9d316fa8ab11c20d377239b646b7f01d84067cdca8840a34",
+  "benchmark/datasets/duplicates.json": "d25735ed456c6907e11a3ee829cdc14c5500c1d3fe1047a1447fab5cc861688c",
+  "benchmark/datasets/orders.csv": "2275a8e53480824a46ccd04a9bc23373c78edd3a342e308bccd2d0b6d229999e",
+  "benchmark/datasets/people.json": "31ed904598e21077fd8f473497bc76ee78fa2426715a98b0868233a7def9a8dc",
+  "benchmark/sources/age_task.py": "52defa2a4c85ee082e0dca87faf59c1c1a6e8d6b9866f0bcf28bffe1539847b6",
+  "benchmark/sources/customer_snapshot.py": "e251086587e40a43e72c91fb81bb64653f90a5a0e667bf8a401500e94121f30e",
+  "benchmark/sources/customer_task.py": "001f0bded8cd414adc25ea0241f06d74d1cbdc01b49974091b4b7a7688c23a87",
+  "benchmark/sources/daily_orders.py": "f8f8f847517a34a61fe825bfa4ddfd9d783f046c87da443ea01224116cd6d7ee",
+  "benchmark/sources/deduplicate_task.py": "e0dbd6c53040e554ef73a582f8779e86f3f368f7cf3ec66176667c84b11318ca",
+  "benchmark/sources/orders_task.py": "0add651e1d2ad4c87749720cc793ca75822ff874981c0b7f172ac1b27c76a0c2",
+  "benchmark/sources/people_task.py": "886896504fc865105aeba8ad53f44a8767e6ef78b7e6cd5a79a20de69d66e018",
+  "benchmark/sources/public_age_increment.py": "8e9d685a41cce29f01c646c8439cc35a10b43af824529e5562d2c20c24f125de",
+  "benchmark/sources/public_people.py": "eefd873fc4be312e3ce902bad193d42ee47ff2804fb27550918fca2a0661ae58",
+  "benchmark/sources/unsupported.py": "7ae81ad253a4cc4b46697dd817bab6c8fd3e5622242aa61b1ce1ca3eecdd9aa0",
+  "examples/source_pipelines/customer_snapshot.py": "71ac9cfa464742e7f9690d6098ddf54a91215cb4a4b267ac679d99a811ebc9af",
+  "examples/source_pipelines/daily_orders.py": "768198ede40c70f7a614ec9a74b6155ac1bd735b81790420585a81fe24b52eea",
+  "examples/source_pipelines/regional_sales_dag.py": "4eca2ad2dfd025a6ed32de0fddf6c97c2cd3e318a1c46cada1c541c80fe68e98",
+  "examples/source_pipelines/regional_sales_transform.py": "3eaea8a54dd5070c49e4f34aca325db6184c3eccb183469f3735af04ec4a0374"
+}

@@ -1,0 +1,555 @@
+{
+  "report_version": "1.0",
+  "migration": {
+    "id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+    "pipeline_id": "4525b107-305a-4a43-87db-ed22145d0c3b",
+    "pipeline_name": "regional_sales",
+    "status": "succeeded",
+    "created_at": "2026-12-07T19:13:37.613995Z",
+    "summary": {
+      "jobs_api_version": "2.2",
+      "total_tasks": 5,
+      "migrated_tasks": 5,
+      "unsupported_tasks": 0,
+      "manual_review_tasks": 0,
+      "warnings": [
+        {
+          "code": "command_context",
+          "message": "The command equivalent runs in the target Python context without Airflow output handling.",
+          "task_id": "preflight.announce",
+          "operation_id": null
+        },
+        {
+          "code": "command_context",
+          "message": "The command equivalent runs in the target Python context without Airflow output handling.",
+          "task_id": "preflight.ready",
+          "operation_id": null
+        },
+        {
+          "code": "command_context",
+          "message": "The command equivalent runs in the target Python context without Airflow output handling.",
+          "task_id": "audit",
+          "operation_id": null
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:2"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:4"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:16"
+        }
+      ],
+      "generated_files": [
+        "job.json",
+        "summary.json",
+        "tasks/start.py",
+        "tasks/preflight_announce_001cef5b6fcbe236.py",
+        "tasks/preflight_ready_e16e8ef13cb1a57c.py",
+        "tasks/audit.py",
+        "tasks/aggregate.py",
+        "bundle.zip"
+      ],
+      "dependencies_preserved": true,
+      "dependency_count": 5,
+      "estimated_completeness": 100.0,
+      "task_keys": {
+        "aggregate": "aggregate",
+        "audit": "audit",
+        "preflight.announce": "preflight_announce_001cef5b6fcbe236",
+        "preflight.ready": "preflight_ready_e16e8ef13cb1a57c",
+        "start": "start"
+      },
+      "task_statuses": {
+        "start": "supported",
+        "preflight.announce": "supported_with_warning",
+        "preflight.ready": "supported_with_warning",
+        "audit": "supported_with_warning",
+        "aggregate": "supported_with_warning"
+      },
+      "operations": [
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:2",
+          "operation": "read_csv",
+          "status": "supported_with_warning",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:4",
+          "operation": "read_json",
+          "status": "supported_with_warning",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:5",
+          "operation": "select",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:6",
+          "operation": "filter",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:7",
+          "operation": "cast",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:8",
+          "operation": "set_column",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:9",
+          "operation": "handle_nulls",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:10",
+          "operation": "join",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:11",
+          "operation": "drop_columns",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:12",
+          "operation": "group",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:13",
+          "operation": "aggregate",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:14",
+          "operation": "sort",
+          "status": "supported",
+          "message": null,
+          "emitted": true
+        },
+        {
+          "task_id": "aggregate",
+          "operation_id": "aggregate:op:1:16",
+          "operation": "write_parquet",
+          "status": "supported_with_warning",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "emitted": true
+        }
+      ]
+    },
+    "error": null
+  },
+  "source_platform": "Apache Airflow + PySpark",
+  "target_platform": "Databricks Workflows + PySpark",
+  "pipeline": {
+    "id": "4525b107-305a-4a43-87db-ed22145d0c3b",
+    "dag_id": "regional_sales",
+    "filename": "regional_sales_dag.py",
+    "scripts": [
+      "regional_sales_transform.py"
+    ],
+    "created_at": "2026-12-07T19:13:37.243676Z",
+    "parsed_at": "2026-12-07T19:13:37.455308Z",
+    "schedule": "@daily",
+    "task_count": 5
+  },
+  "source_diagnostics": [],
+  "artifacts": [
+    {
+      "filename": "job.json",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/configuration",
+      "archive_member": null
+    },
+    {
+      "filename": "summary.json",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": "summary.json"
+    },
+    {
+      "filename": "tasks/start.py",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": "tasks/start.py"
+    },
+    {
+      "filename": "tasks/preflight_announce_001cef5b6fcbe236.py",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": "tasks/preflight_announce_001cef5b6fcbe236.py"
+    },
+    {
+      "filename": "tasks/preflight_ready_e16e8ef13cb1a57c.py",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": "tasks/preflight_ready_e16e8ef13cb1a57c.py"
+    },
+    {
+      "filename": "tasks/audit.py",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": "tasks/audit.py"
+    },
+    {
+      "filename": "tasks/aggregate.py",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": "tasks/aggregate.py"
+    },
+    {
+      "filename": "bundle.zip",
+      "download_url": "/api/v1/migration-jobs/e210a43b-5b10-4b2e-b375-5e7a635f85d4/artifacts",
+      "archive_member": null
+    }
+  ],
+  "execution": {
+    "status": "completed",
+    "engine": "local_pyspark",
+    "runtime_version": "4.1.1",
+    "recorded_cases": 1,
+    "duration_seconds": 16.095
+  },
+  "verification": {
+    "report_version": "1.0",
+    "id": "d146f655-60e4-4f66-827f-e7bec020e40f",
+    "created_at": "2026-12-07T19:13:38.424063Z",
+    "pipeline": "regional_sales",
+    "engine": "local_pyspark",
+    "spark_version": "4.1.1",
+    "request": {
+      "mode": "case",
+      "dataset": "public",
+      "fault": null,
+      "migration_job_id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+      "strategy": "auto"
+    },
+    "candidate_migration_job_id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+    "verified_migration_job_id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+    "rules": {
+      "strategy": "auto",
+      "exact_max_rows": 2000,
+      "partitions": 4,
+      "sample_limit": 6,
+      "check_nullability": true,
+      "column_order_matters": true,
+      "require_row_order": false,
+      "position_column": null
+    },
+    "status": "equivalent_for_tested_input",
+    "cases": [
+      {
+        "id": "public-baseline",
+        "dataset": "public",
+        "fault": null,
+        "expected_on_fixture": "equivalent_for_tested_input",
+        "status": "equivalent_for_tested_input",
+        "duration_seconds": 16.095,
+        "input_fingerprints": {
+          "orders.csv": "09bf76feab584dc0e3aab7eeba705c84752835c4aa417548f57c0011ab4dbe08",
+          "regions.json": "715dcc35c26928ad835b2d48cf2f9dd28dba821d63d60cc2628ff1357dcd3ebb"
+        },
+        "outputs": [
+          {
+            "output": "regional_sales",
+            "status": "equivalent_for_tested_input",
+            "strategy": "exact",
+            "source_rows": 3,
+            "target_rows": 3,
+            "source_schema": {
+              "type": "struct",
+              "fields": [
+                {
+                  "name": "region",
+                  "type": "string",
+                  "nullable": true,
+                  "metadata": {}
+                },
+                {
+                  "name": "total_sales",
+                  "type": "double",
+                  "nullable": true,
+                  "metadata": {}
+                }
+              ]
+            },
+            "target_schema": {
+              "type": "struct",
+              "fields": [
+                {
+                  "name": "region",
+                  "type": "string",
+                  "nullable": true,
+                  "metadata": {}
+                },
+                {
+                  "name": "total_sales",
+                  "type": "double",
+                  "nullable": true,
+                  "metadata": {}
+                }
+              ]
+            },
+            "source_only_rows": 0,
+            "target_only_rows": 0,
+            "duplicate_multiplicity_differences": 0,
+            "differences": [],
+            "row_samples": [],
+            "source_operations": [
+              {
+                "operation": "read_csv",
+                "file": "regional_sales_transform.py",
+                "line": 6,
+                "expression": "spark.read.option(\"header\", True).csv(\"data/datasets/orders.csv\")"
+              },
+              {
+                "operation": "read_json",
+                "file": "regional_sales_transform.py",
+                "line": 7,
+                "expression": "spark.read.format(\"json\").load(\"data/datasets/regions.json\")"
+              },
+              {
+                "operation": "select",
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")"
+              },
+              {
+                "operation": "filter",
+                "file": "regional_sales_transform.py",
+                "line": 11,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")"
+              },
+              {
+                "operation": "cast",
+                "file": "regional_sales_transform.py",
+                "line": 12,
+                "expression": "F.col(\"amount\").cast(\"double\")"
+              },
+              {
+                "operation": "set_column",
+                "file": "regional_sales_transform.py",
+                "line": 12,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))"
+              },
+              {
+                "operation": "handle_nulls",
+                "file": "regional_sales_transform.py",
+                "line": 13,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})"
+              },
+              {
+                "operation": "join",
+                "file": "regional_sales_transform.py",
+                "line": 14,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")"
+              },
+              {
+                "operation": "drop_columns",
+                "file": "regional_sales_transform.py",
+                "line": 15,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")"
+              },
+              {
+                "operation": "group",
+                "file": "regional_sales_transform.py",
+                "line": 16,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")"
+              },
+              {
+                "operation": "aggregate",
+                "file": "regional_sales_transform.py",
+                "line": 17,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))"
+              },
+              {
+                "operation": "sort",
+                "file": "regional_sales_transform.py",
+                "line": 18,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))\n    .orderBy(\"region\")"
+              },
+              {
+                "operation": "write_parquet",
+                "file": "regional_sales_transform.py",
+                "line": 20,
+                "expression": "result.write.mode(\"overwrite\").parquet(\"data/generated/regional_sales\")"
+              }
+            ],
+            "target_operations": [
+              {
+                "operation": "read_csv",
+                "file": "regional_sales_transform.py",
+                "line": 6,
+                "expression": "spark.read.option(\"header\", True).csv(\"data/datasets/orders.csv\")"
+              },
+              {
+                "operation": "read_json",
+                "file": "regional_sales_transform.py",
+                "line": 7,
+                "expression": "spark.read.format(\"json\").load(\"data/datasets/regions.json\")"
+              },
+              {
+                "operation": "select",
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")"
+              },
+              {
+                "operation": "filter",
+                "file": "regional_sales_transform.py",
+                "line": 11,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")"
+              },
+              {
+                "operation": "cast",
+                "file": "regional_sales_transform.py",
+                "line": 12,
+                "expression": "F.col(\"amount\").cast(\"double\")"
+              },
+              {
+                "operation": "set_column",
+                "file": "regional_sales_transform.py",
+                "line": 12,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))"
+              },
+              {
+                "operation": "handle_nulls",
+                "file": "regional_sales_transform.py",
+                "line": 13,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})"
+              },
+              {
+                "operation": "join",
+                "file": "regional_sales_transform.py",
+                "line": 14,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")"
+              },
+              {
+                "operation": "drop_columns",
+                "file": "regional_sales_transform.py",
+                "line": 15,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")"
+              },
+              {
+                "operation": "group",
+                "file": "regional_sales_transform.py",
+                "line": 16,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")"
+              },
+              {
+                "operation": "aggregate",
+                "file": "regional_sales_transform.py",
+                "line": 17,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))"
+              },
+              {
+                "operation": "sort",
+                "file": "regional_sales_transform.py",
+                "line": 18,
+                "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))\n    .orderBy(\"region\")"
+              },
+              {
+                "operation": "write_parquet",
+                "file": "regional_sales_transform.py",
+                "line": 20,
+                "expression": "result.write.mode(\"overwrite\").parquet(\"data/generated/regional_sales\")"
+              }
+            ]
+          }
+        ],
+        "message": null
+      }
+    ],
+    "experiment": null,
+    "message": null
+  },
+  "confidence": {
+    "formula_version": "1.0",
+    "score": 98.85,
+    "raw_score": 98.85,
+    "cap_reason": null,
+    "factors": [
+      {
+        "factor": "Supported operations",
+        "weight": 30,
+        "observed_fraction": 1.0,
+        "evidence": "13 of 13 assessed operations are supported or supported with warnings."
+      },
+      {
+        "factor": "Dependency preservation",
+        "weight": 20,
+        "observed_fraction": 1.0,
+        "evidence": "Target retained 5 observed dependencies."
+      },
+      {
+        "factor": "Transformation mapping",
+        "weight": 20,
+        "observed_fraction": 0.9423076923076923,
+        "evidence": "Emitted supported mappings receive full credit. Mappings with warnings receive 0.75 credit."
+      },
+      {
+        "factor": "Verification",
+        "weight": 25,
+        "observed_fraction": 1.0,
+        "evidence": "equivalent_for_tested_input"
+      },
+      {
+        "factor": "Unsupported behavior",
+        "weight": 5,
+        "observed_fraction": 1.0,
+        "evidence": "0 of 5 tasks require review or are unsupported."
+      }
+    ]
+  },
+  "recommendations": [],
+  "errors": [],
+  "limitations": [
+    "Equivalence applies to the controlled inputs recorded in the verification evidence.",
+    "Local execution is limited to the registered regional sales source and recognized generated candidates.",
+    "Execution evidence comes from local PySpark. Databricks runtime behavior requires its own validation."
+  ],
+  "orchestration_id": null,
+  "orchestration_attempt": null,
+  "stages": [],
+  "activation": null
+}

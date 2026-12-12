@@ -1,0 +1,39 @@
+v24.19.0
+11.17.0
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Admin/Desktop/Major Project/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  5 passed (5)
+   Start at  23:41:48
+   Duration  968ms (import 78%, transform 10%, tests 9%, worker 3%)
+
+
+> lint
+> eslint .
+
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2232 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-O4sDpO_s.css   55.10 kB │ gzip:  8.78 kB
+dist/assets/index-Lti0mRPH.js   301.49 kB │ gzip: 87.95 kB
+
+✓ built in 910ms
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!

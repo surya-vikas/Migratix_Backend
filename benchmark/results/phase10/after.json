@@ -1,0 +1,228 @@
+{
+  "started_at": "2026-12-07T18:50:01.418876+00:00",
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus": 16,
+    "memory": "7970448 kB",
+    "system": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "sqlite": "3.46.1",
+    "packages": {
+      "fastapi": "0.162.0",
+      "pydantic": "2.14.2",
+      "pyspark": "4.1.1",
+      "pytest": "9.2.0"
+    },
+    "spark_master": "local[2]",
+    "spark_options": {
+      "spark.driver.memory": "512m",
+      "spark.ui.enabled": "false",
+      "spark.sql.shuffle.partitions": "4",
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.caseSensitive": "true",
+      "spark.driver.bindAddress": "127.0.0.1",
+      "spark.driver.host": "127.0.0.1"
+    },
+    "source_sha256": {
+      "backend/app/api/migrations.py": "c85082384f08b7a3d8c165703cb0de4223de796c625e4b892ac2c3e4645f79c1",
+      "backend/app/api/orchestration.py": "f61ab62b7b854e5d6e03f1f71196b4331b455352bb8f18167c199dbe4ed413dc",
+      "backend/app/api/pipelines.py": "4d19691181831c41193a1de8310eb18b599be4c9705d3761df7b525aaee5d793",
+      "backend/app/api/routes.py": "5a44ca27deddf22b40ff78adbdd59cfe79d82905d491d006055dac0d23c8b52c",
+      "backend/app/api/verification.py": "4e97ca38cf335addb49fce4cdea94922fa9312057b06b07e23a0007f7de6b456",
+      "backend/app/core/config.py": "9a9d39a2d62a686906d94fba91a93ac3885725dd39e1bbf0e14a71e1eef929cb",
+      "backend/app/core/http_boundary.py": "a0259eb21902a3b3a01d24d94fe8bbd2269f148f7245efdf0305d3da5a4544d8",
+      "backend/app/core/logging.py": "43363d1bdb9616414e002cd4b53cec47139177588fe9fb11320005630a13cb04",
+      "backend/app/core/storage.py": "425abd972a3892b8b48ed3d7cee64ef907382e257123386e2b2a82acc8b7473c",
+      "backend/app/main.py": "836e190671656df9c33f317aca5a3af803df5495ca869ecb9715bffb0d4d6a8a",
+      "backend/app/models/job.py": "35de9e5fef07449a12a332e4542df99463d0628c22ae8c8a255202472e7855bf",
+      "backend/app/models/topology.py": "1a86b241135f7a445810702bbef6e653232cccdde0cb860b73adf0723d4ff161",
+      "backend/app/repositories/database.py": "36ad511d1cd83f80f0fb4433998a7ec40f36c4b1d6efb104ef4fde60899ed159",
+      "backend/app/repositories/jobs.py": "af69951969d7fe6d855f9c0d1016d4cba91263790ee7ae398b728f5b710179ef",
+      "backend/app/repositories/orchestrations.py": "9628f63716df88db9a4cb69c821115744b1cbd07619aa22893cea569e3983fc8",
+      "backend/app/repositories/pipelines.py": "dfcdd59c612ccd985195f2d65e417a178487b2c62322f8777f1ad435dee8e826",
+      "backend/app/schemas/ir.py": "0d3c74cf54750bdc39a49566f6ca055d4e0a8e343f241402486c0e579ad30fd2",
+      "backend/app/schemas/migration.py": "353936f94b647ace526f2df1cd2d9af5c2a68fc56866f2cf999e68032020c652",
+      "backend/app/schemas/orchestration.py": "f8097c4d6fe397e9a51ecdda2c2f3b1913b7e40b6f092c2437e3f933966858b8",
+      "backend/app/schemas/pipeline.py": "b8da8f2ee41ffbd8bce6f2dbdaf315b8cf0d51d5f60db6621e987098a49cc178",
+      "backend/app/schemas/reporting.py": "c5f9856403c81fa49e0cd6111778b05ccd2ee28fd87c1ab25306016f7283c6cd",
+      "backend/app/schemas/source.py": "6114eab65609b864de85d57552878b95b3cf33a7e52a02673780d05aad69e3c8",
+      "backend/app/schemas/verification.py": "e9a6b8b282f31697a3fa51838da601bf8b6697d26bfe47263d0b9d7da585e438",
+      "backend/app/schemas/workspace.py": "8abf34003f401af664692daf6a0a17e105fdaba1089ca709ffea7599cbfd8888",
+      "backend/app/services/airflow_parser.py": "378c4884c7288f0a7d1a79a7a4a5666037934987377d2351387c959256d9aba2",
+      "backend/app/services/databricks_generator.py": "5d5d52de32ef79d4bf7c59185f576854018bcec6d386e0536c3c45656c98a976",
+      "backend/app/services/dependency_graph.py": "a36072da52b3af3e2d3b33fe31677683e6cf7cef86a2d8e3796d6b65f7b9ef53",
+      "backend/app/services/ir_conversion.py": "751efa5ca015ac04a9b8924802956c5b1afb49980748efc533d1464f7ec2e16b",
+      "backend/app/services/migrations.py": "11611fd4aebd13970a050a4a138a7893733b24332f8f03be2bfcc806ff21a92e",
+      "backend/app/services/orchestration.py": "cf5a24cabbd30c7541cb37f6758d8785edbcfd59db79efb442d01a6e26274a4f",
+      "backend/app/services/pipelines.py": "224970b3115f6f43acb51d0c3b1388960953d840ee574873a5d3907bce781e3c",
+      "backend/app/services/reporting.py": "e4c8bf04130e48b01fd3e1fba99eb274beb4dd78660fe4d961a1fde911224613",
+      "backend/app/services/spark_analysis.py": "54e3fd95bb12b6c6692eb348f922506cf92ab7fb6edfd1c63ca2a8b095cc4156",
+      "backend/app/services/static_source.py": "3bca0b0367ec9802054dec2778dab976082f5b0e57096abd7ca594a93d255977",
+      "backend/app/services/target_expressions.py": "60651b0645f27ef433753adf3715abb590e6431166d010b530a65e953f7055c0",
+      "backend/app/services/target_pyspark.py": "f06ab309d5d25a26dd3fe2f485d63ce8556f88a1eda8a6e2d9cd1cee8c9ed24c",
+      "backend/app/services/verification.py": "5470d7b432ecb53e9d6fe93af0afdbb50cd3a4d8b939fe2e3d85993c1ace3a8c",
+      "backend/app/services/verification_recommendations.py": "c332ae38e79bff5378ee428d96ceaae91bfab3fe1afb1eb5c13d4fe7a651a3d8",
+      "backend/app/services/workspace.py": "c4acad13f093d50e1e9a2d6186753566f1e77553bd9ef7a290462f386ca494ea",
+      "backend/app/verification/comparison.py": "1cb2a9dd3f5ce63c55f50303a6762d8c5a5441d6f79ecf30d3e0146d5b619c49",
+      "backend/app/verification/fixtures.py": "3b052b85f5194645ac2bdca21199c4f5e8adc6081f1c38325891eb8f40bbe6db",
+      "backend/app/verification/worker.py": "15f33e447d9e3bba8f5102a841af4497ae55769bc6abb51f54ca6bfaeaf5e6a5"
+    },
+    "pyspark": "4.1.1"
+  },
+  "pipelines": {
+    "upload_and_parse_distinct_bundles": {
+      "samples_seconds": [
+        0.003559,
+        0.003213,
+        0.002882,
+        0.003045,
+        0.003226,
+        0.003055,
+        0.003105,
+        0.003228,
+        0.002997,
+        0.003303,
+        0.003148
+      ],
+      "median_seconds": 0.003148
+    },
+    "repeated_workflow_ir": {
+      "samples_seconds": [
+        0.00054,
+        0.000436,
+        0.000414,
+        0.000409,
+        0.000509,
+        0.000474,
+        0.000435,
+        0.000405,
+        0.000437,
+        0.00045,
+        0.0004
+      ],
+      "median_seconds": 0.000436
+    },
+    "generate_package_same_pipeline": {
+      "samples_seconds": [
+        0.00455,
+        0.004417,
+        0.004477,
+        0.004318,
+        0.0045,
+        0.004301,
+        0.004647,
+        0.004387,
+        0.004301,
+        0.004094,
+        0.004435
+      ],
+      "median_seconds": 0.004417
+    },
+    "local_worker_cold_start_and_verification": {
+      "samples_seconds": [
+        14.680929,
+        16.188936
+      ],
+      "median_seconds": 15.434932500000002
+    }
+  },
+  "comparisons": [
+    {
+      "rows_per_side": 500,
+      "variant": "equal",
+      "strategy": "exact",
+      "left_parquet_bytes": 8479,
+      "right_parquet_bytes": 8479,
+      "report_sha256": "7c57b22099295ad024c163940da3adb2b605b86ed82cf3bb99adbdd113320f82",
+      "source_only_rows": 0,
+      "target_only_rows": 0,
+      "samples_seconds": [
+        0.664773,
+        0.612644,
+        0.558408
+      ],
+      "median_seconds": 0.612644
+    },
+    {
+      "rows_per_side": 500,
+      "variant": "changed",
+      "strategy": "exact",
+      "left_parquet_bytes": 8479,
+      "right_parquet_bytes": 8536,
+      "report_sha256": "f9a3b3ec551d422b6fba51c40ed932c1c33c24754c1303a410a167decf3def58",
+      "source_only_rows": 6,
+      "target_only_rows": 6,
+      "samples_seconds": [
+        0.479891,
+        0.412081,
+        0.354225
+      ],
+      "median_seconds": 0.412081
+    },
+    {
+      "rows_per_side": 50000,
+      "variant": "equal",
+      "strategy": "partitioned",
+      "left_parquet_bytes": 261512,
+      "right_parquet_bytes": 261512,
+      "report_sha256": "6d1a95b1978bf3d436233e9b68d606dccb950cefe7514c91addff84a18a1523d",
+      "source_only_rows": 0,
+      "target_only_rows": 0,
+      "samples_seconds": [
+        0.87687,
+        0.76328,
+        0.720339
+      ],
+      "median_seconds": 0.76328
+    },
+    {
+      "rows_per_side": 50000,
+      "variant": "changed",
+      "strategy": "partitioned",
+      "left_parquet_bytes": 261512,
+      "right_parquet_bytes": 258534,
+      "report_sha256": "f28a0f904e06eca4c83bfd39820a8f4e97766e0c52474e80d81705d3610d548c",
+      "source_only_rows": 516,
+      "target_only_rows": 516,
+      "samples_seconds": [
+        0.892183,
+        0.821397,
+        0.640396
+      ],
+      "median_seconds": 0.821397
+    },
+    {
+      "rows_per_side": 500000,
+      "variant": "equal",
+      "strategy": "partitioned",
+      "left_parquet_bytes": 2466920,
+      "right_parquet_bytes": 2466920,
+      "report_sha256": "37975e9516fa4ae3cada04d2fa4b5a31894d30204cd82bba49cf99bc3f3f210a",
+      "source_only_rows": 0,
+      "target_only_rows": 0,
+      "samples_seconds": [
+        0.971795,
+        0.953979,
+        0.811175
+      ],
+      "median_seconds": 0.953979
+    },
+    {
+      "rows_per_side": 500000,
+      "variant": "changed",
+      "strategy": "partitioned",
+      "left_parquet_bytes": 2466920,
+      "right_parquet_bytes": 2550083,
+      "report_sha256": "bf3208194def5dd5c6e952e4de70fcda59599acd0917fe92e3323d0dd148f6a1",
+      "source_only_rows": 5155,
+      "target_only_rows": 5155,
+      "samples_seconds": [
+        0.81576,
+        1.142249,
+        0.834417
+      ],
+      "median_seconds": 0.834417
+    }
+  ]
+}

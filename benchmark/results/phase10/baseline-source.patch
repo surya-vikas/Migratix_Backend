@@ -1,0 +1,326 @@
+--- a/backend/app/repositories/pipelines.py
++++ b/backend/app/repositories/pipelines.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ 
+ from backend.app.repositories.database import connect
+-from backend.app.schemas.pipeline import PipelineRecord
++from backend.app.schemas.pipeline import PipelineAnalysis, PipelineRecord
+ 
+ 
+ def pipeline_record(row) -> PipelineRecord:
+@@ -56,9 +56,9 @@
+             row = db.execute("SELECT * FROM source_pipelines WHERE id = ?", (pipeline_id,)).fetchone()
+         return (pipeline_record(row), row["analysis_json"]) if row else None
+ 
+-    def save_analysis(self, pipeline_id: str, analysis_json: str, parsed_at: datetime) -> None:
++    def save_analysis(self, pipeline_id: str, analysis: PipelineAnalysis, parsed_at: datetime) -> None:
+         with connect(self.database_path) as db:
+             db.execute(
+                 "UPDATE source_pipelines SET analysis_json = ?, parsed_at = ? WHERE id = ?",
+-                (analysis_json, parsed_at.isoformat(), pipeline_id),
++                (analysis.model_dump_json(), parsed_at.isoformat(), pipeline_id),
+             )
+--- a/backend/app/services/pipelines.py
++++ b/backend/app/services/pipelines.py
+@@ -1,9 +1,7 @@
+ import re
+ import shutil
+ from datetime import datetime, timezone
+-from functools import lru_cache
+ from pathlib import Path
+-from threading import Lock
+ from uuid import uuid4
+ 
+ from backend.app.core.storage import StoragePathError, read_bounded, workspace_path
+@@ -18,24 +16,6 @@
+ PYTHON_FILENAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,115}\.py\Z", re.IGNORECASE)
+ MAX_SCRIPTS = 4
+ MAX_BATCH_BYTES = 1024 * 1024
+-MAX_CACHED_ANALYSIS_BYTES = 1024 * 1024
+-
+-
+-@lru_cache(maxsize=8)
+-def _checked_source(name: str, content: bytes) -> Source:
+-    source = Source.read(name, content)
+-    if SECRET_PATTERN.search(content.decode("utf-8-sig")):
+-        raise SourceError("The source bundle contains credential-like content.")
+-    # Both analyzers treat these trees as read-only.
+-    return source
+-
+-
+-@lru_cache(maxsize=8)
+-def _cached_ir(analysis_json: str) -> str | None:
+-    analysis = PipelineAnalysis.model_validate_json(analysis_json)
+-    if analysis.valid and analysis.lineage_version != 2:
+-        return None
+-    return to_workflow_ir(analysis).model_dump_json()
+ 
+ 
+ class PipelineNotFound(LookupError):
+@@ -51,7 +31,6 @@
+         self.repository = PipelineRepository(database_path)
+         self.repository.initialize()
+         self.upload_dir = upload_dir
+-        self._parse_locks = tuple(Lock() for _ in range(32))
+ 
+     def upload(self, dag: tuple[str, bytes], scripts: list[tuple[str, bytes]]) -> PipelineRecord:
+         if len(scripts) > MAX_SCRIPTS:
+@@ -65,7 +44,9 @@
+         for name, content in files:
+             if not PYTHON_FILENAME.fullmatch(name):
+                 raise SourceError("Use a plain .py filename containing only letters, digits, dot, dash, or underscore.")
+-            _checked_source(name, content)
++            Source.read(name, content)
++            if SECRET_PATTERN.search(content.decode("utf-8-sig")):
++                raise SourceError("The source bundle contains credential-like content.")
+ 
+         pipeline_id = str(uuid4())
+         record = PipelineRecord(
+@@ -85,21 +66,21 @@
+         return record
+ 
+     def parse(self, pipeline_id: str) -> PipelineDetail:
+-        lock = self._parse_locks[hash(pipeline_id) % len(self._parse_locks)]
+-        with lock:
+-            record = self.get(pipeline_id)
+-            if record.analysis is not None:
+-                return record
+-            analysis, analysis_json = self.inspect_sources(record)
+-            parsed_at = datetime.now(timezone.utc)
+-            self.repository.save_analysis(record.id, analysis_json, parsed_at)
+-            return record.model_copy(update={"analysis": analysis, "parsed_at": parsed_at})
++        record = self.get(pipeline_id)
++        if record.analysis is not None:
++            return record
++        analysis = self.inspect_sources(record)
++        parsed_at = datetime.now(timezone.utc)
++        self.repository.save_analysis(record.id, analysis, parsed_at)
++        return record.model_copy(update={"analysis": analysis, "parsed_at": parsed_at})
+ 
+-    def inspect_sources(self, record: PipelineRecord) -> tuple[PipelineAnalysis, str]:
++    def inspect_sources(self, record: PipelineRecord) -> PipelineAnalysis:
+         def read(name: str, stored_name: str) -> Source:
+             try:
+                 content = read_bounded(workspace_path(self.upload_dir, record.id, stored_name), MAX_FILE_BYTES)
+-                return _checked_source(name, content)
++                if SECRET_PATTERN.search(content.decode("utf-8-sig")):
++                    raise SourceError("The source bundle contains credential-like content.")
++                return Source.read(name, content)
+             except (StoragePathError, FileNotFoundError, UnicodeDecodeError) as exc:
+                 raise SourceError("A stored source file is unavailable or invalid.") from exc
+ 
+@@ -109,10 +90,9 @@
+             for index, name in enumerate(record.scripts)
+         }
+         analysis = AirflowParser(source, scripts).parse()
+-        serialized = analysis.model_dump_json()
+-        if len(serialized.encode("utf-8")) > 8 * MAX_BATCH_BYTES:
++        if len(analysis.model_dump_json().encode("utf-8")) > 8 * MAX_BATCH_BYTES:
+             raise SourceError("The structured analysis exceeds the result size limit.")
+-        return analysis, serialized
++        return analysis
+ 
+     def get(self, pipeline_id: str) -> PipelineDetail:
+         row = self.repository.get(pipeline_id)
+@@ -145,17 +125,10 @@
+         return True
+ 
+     def workflow_ir(self, pipeline_id: str) -> WorkflowIR:
+-        row = self.repository.get(pipeline_id)
+-        if row is None:
+-            raise PipelineNotFound("Source pipeline was not found.")
+-        record, serialized = row
+-        if serialized is None:
++        detail = self.get(pipeline_id)
++        if detail.analysis is None:
+             raise AnalysisPending("Parse the source pipeline before retrieving its IR.")
+-        if len(serialized.encode("utf-8")) <= MAX_CACHED_ANALYSIS_BYTES:
+-            cached = _cached_ir(serialized)
+-            if cached is not None:
+-                return WorkflowIR.model_validate_json(cached)
+-        analysis = PipelineAnalysis.model_validate_json(serialized)
++        analysis = detail.analysis
+         if analysis.valid and analysis.lineage_version != 2:
+-            analysis, _ = self.inspect_sources(record)
++            analysis = self.inspect_sources(detail)
+         return to_workflow_ir(analysis)
+--- a/backend/app/verification/comparison.py
++++ b/backend/app/verification/comparison.py
+@@ -6,8 +6,6 @@
+ from dataclasses import dataclass
+ from datetime import date, datetime
+ from decimal import Decimal
+-from heapq import nsmallest
+-from itertools import chain
+ 
+ from pyspark import StorageLevel
+ from pyspark.sql import DataFrame, functions as F, types as T
+@@ -58,26 +56,17 @@
+     return T.StructType([field for field in schema if field.name != name])
+ 
+ 
+-def _stats_query(frame: DataFrame, names: list[str], position: str | None) -> DataFrame:
++def _stats(frame: DataFrame, names: list[str], position: str | None) -> tuple[int, list[int], bool]:
+     count = F.count(F.lit(1))
+     nulls = [count - F.count(_column(name)) for name in names]
+     columns = [count, *nulls]
+     if position:
+         index = _column(position)
+         columns.extend([F.countDistinct(index), F.min(index), F.max(index)])
+-    return frame.agg(*(value.alias(f"stat_{i}") for i, value in enumerate(columns)))
+-
+-
+-def _paired_stats(left: DataFrame, right: DataFrame, names: list[str], position: str | None):
+-    # Aggregate before the union so each scan can still use source pushdown and partial aggregation.
+-    a = _stats_query(left, names, position).withColumn("_side", F.lit(0))
+-    b = _stats_query(right, names, position).withColumn("_side", F.lit(1))
+-    results = {}
+-    for row in a.union(b).collect():
+-        size = row[0]
+-        valid = not position or (row[-4] == size and (size == 0 or (row[-3] == 0 and row[-2] == size - 1)))
+-        results[row["_side"]] = (size, list(row[1:len(names) + 1]), valid)
+-    return results[0], results[1]
++    row = frame.agg(*(value.alias(f"stat_{i}") for i, value in enumerate(columns))).first()
++    size = row[0]
++    valid = not position or (row[-3] == size and (size == 0 or (row[-2] == 0 and row[-1] == size - 1)))
++    return size, list(row[1:len(names) + 1]), valid
+ 
+ 
+ def _project(frame: DataFrame, schema: T.StructType) -> DataFrame:
+@@ -130,24 +119,19 @@
+     a = Counter(tuple(map(_canonical, row)) for row in left.collect())
+     b = Counter(tuple(map(_canonical, row)) for row in right.collect())
+     source_only = target_only = duplicates = 0
+-
+-    def differing_rows():
+-        nonlocal source_only, target_only, duplicates
+-        for row in chain(a, (value for value in b if value not in a)):
+-            s, t = a[row], b[row]
+-            if s == t:
+-                continue
+-            source_only += max(s - t, 0)
+-            target_only += max(t - s, 0)
+-            duplicates += int(s > 0 and t > 0)
+-            yield row, s, t
+-
+-    examples = nsmallest(
+-        rules.sample_limit, differing_rows(), key=lambda item: (-abs(item[1] - item[2]), repr(item[0])),
+-    )
++    examples = []
++    for row in a.keys() | b.keys():
++        s, t = a[row], b[row]
++        if s == t:
++            continue
++        source_only += max(s - t, 0)
++        target_only += max(t - s, 0)
++        duplicates += int(s > 0 and t > 0)
++        examples.append((row, s, t))
++    examples.sort(key=lambda item: (-abs(item[1] - item[2]), repr(item[0])))
+     return BagDiff(source_only, target_only, duplicates, [
+         RowDifference(row=list(map(_preview, row)), source_count=s, target_count=t)
+-        for row, s, t in examples
++        for row, s, t in examples[:rules.sample_limit]
+     ])
+ 
+ 
+@@ -155,14 +139,13 @@
+     names = left.columns
+     tagged = left.withColumn("_side", F.lit(0)).unionByName(right.withColumn("_side", F.lit(1)))
+     groups = (
+-        tagged.groupBy(*names)
++        tagged.repartition(rules.partitions, *names)
++        .groupBy(*names)
+         .agg(
+             F.count(F.when(F.col("_side") == 0, 1)).alias("_s"),
+             F.count(F.when(F.col("_side") == 1, 1)).alias("_t"),
+         )
+         .where(F.col("_s") != F.col("_t"))
+-        # Shuffle partial counts instead of every input row, then cap mismatch processing partitions.
+-        .coalesce(rules.partitions)
+         .persist(StorageLevel.MEMORY_AND_DISK)
+     )
+     try:
+@@ -223,10 +206,13 @@
+                               and isinstance(left.schema[position].dataType, INTEGRAL)
+                               and isinstance(right.schema[position].dataType, INTEGRAL))
+     compare_values = compatible and declared_compatible and supported and not ambiguous
+-    verified_position = position if position_available and compare_values else None
+-    (a, source_nulls, left_position), (b, target_nulls, right_position) = _paired_stats(
+-        left, right, names if compare_values else [], verified_position,
+-    )
++    if compare_values:
++        a, source_nulls, left_position = _stats(left, names, position if position_available else None)
++        b, target_nulls, right_position = _stats(right, names, position if position_available else None)
++    else:
++        a, b = left.count(), right.count()
++        source_nulls = target_nulls = []
++        left_position = right_position = False
+ 
+     if a != b:
+         differences.append(Difference(category="row_count", message="Output row counts differ.", source=a, target=b))
+--- a/backend/app/verification/worker.py
++++ b/backend/app/verification/worker.py
+@@ -16,10 +16,9 @@
+ 
+ from backend.app.models.topology import topological_layers
+ from backend.app.schemas.verification import (
+-    ExperimentMetrics, Fault, OperationTrace, Rules, VerificationCase,
++    ExperimentMetrics, Fault, Rules, VerificationCase,
+     VerificationReport, VerificationRequest, VerificationStatus,
+ )
+-from backend.app.services.databricks_generator import MigrationPackage
+ from backend.app.verification.comparison import MaterializedOutput, compare_output_sets
+ from backend.app.verification.fixtures import (
+     SCRIPT, FixtureUnavailable, build_fixture, case_id, expected_outcome, registered_source, write_inputs,
+@@ -87,8 +86,9 @@
+ 
+ 
+ def run_target(
+-    package: MigrationPackage, directory: Path, inputs: dict[str, Path],
+-) -> tuple[Path, T.StructType | None]:
++    job_id: UUID, fault: Fault | None, directory: Path, inputs: dict[str, Path],
++) -> tuple[Path, T.StructType | None, list]:
++    package, trace = build_fixture(job_id, fault)
+     if package.summary.migrated_tasks != package.summary.total_tasks:
+         raise FixtureUnavailable("The candidate contains blocking migration tasks.")
+     directory.mkdir()
+@@ -117,7 +117,7 @@
+         logical.extend(run_registered_script(file, args, directory))
+     if len(logical) > 1:
+         raise FixtureUnavailable("The fixture produced more outputs than the declared contract.")
+-    return output, logical[0] if logical else None
++    return output, logical[0] if logical else None, trace
+ 
+ 
+ def verify(
+@@ -136,13 +136,6 @@
+     spark.sparkContext.setLogLevel("ERROR")
+     report.spark_version = spark.version
+     job_id = candidate_id or request.migration_job_id or report_id
+-    packages: dict[Fault | None, tuple[MigrationPackage, list[OperationTrace]]] = {}
+-
+-    def package_for(fault: Fault | None):
+-        if fault not in packages:
+-            packages[fault] = build_fixture(job_id, fault)
+-        return packages[fault]
+-
+     try:
+         with TemporaryDirectory(prefix="etl-verify-") as temp:
+             root = Path(temp)
+@@ -163,13 +156,12 @@
+                         schemas = run_registered_script(file, [], source, {**paths, SOURCE_OUTPUT: source / SOURCE_OUTPUT})
+                         if len(schemas) != 1 or not (source / SOURCE_OUTPUT).is_dir():
+                             raise FixtureUnavailable("The source fixture did not materialize its declared output.")
+-                        _, trace = package_for(None)
++                        _, trace = build_fixture(job_id)
+                         source_frame = spark.read.parquet(str(source / SOURCE_OUTPUT))
+                         sources[dataset] = (source_frame, schemas[0], paths, hashes, trace)
+                     left, source_schema, paths, hashes, source_trace = sources[dataset]
+                     phase = "target execution"
+-                    package, target_trace = package_for(fault)
+-                    output, target_schema = run_target(package, root / f"target-{key}", paths)
++                    output, target_schema, target_trace = run_target(job_id, fault, root / f"target-{key}", paths)
+                     phase = "comparison"
+                     candidates = {}
+                     if target_schema is not None and output.is_dir():

@@ -1,0 +1,69 @@
+{
+  "application_version": "0.11.0",
+  "spark_version": "4.1.1",
+  "dataset": "NOAA GHCN-Daily precipitation, 1\u201310 January 2024, 3 stations",
+  "input_sha256": {
+    "orders.csv": "09bf76feab584dc0e3aab7eeba705c84752835c4aa417548f57c0011ab4dbe08",
+    "regions.json": "715dcc35c26928ad835b2d48cf2f9dd28dba821d63d60cc2628ff1357dcd3ebb"
+  },
+  "migration_ids": {
+    "successful": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+    "faulty": "dd65fbda-d8fa-4c42-b0ab-9400f0c1f0cf"
+  },
+  "verification_ids": {
+    "successful": "d146f655-60e4-4f66-827f-e7bec020e40f",
+    "faulty": "ca4adcd5-25b3-44dd-8dd8-44da8b729cce"
+  },
+  "outcomes": {
+    "successful": "equivalent_for_tested_input",
+    "faulty": "not_equivalent",
+    "orchestration": "needs_review"
+  },
+  "preserved_dependencies": 5,
+  "matching_output_rows": 3,
+  "faulty_comparison": {
+    "source_rows": 3,
+    "target_rows": 3,
+    "source_only_rows": 2,
+    "target_only_rows": 2,
+    "samples": [
+      {
+        "row": [
+          "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+          23.6
+        ],
+        "source_count": 0,
+        "target_count": 1
+      },
+      {
+        "row": [
+          "CHICAGO OHARE INTERNATIONAL AIRPORT, IL US",
+          31.700000000000003
+        ],
+        "source_count": 1,
+        "target_count": 0
+      },
+      {
+        "row": [
+          "NY CITY CENTRAL PARK, NY US",
+          43.9
+        ],
+        "source_count": 0,
+        "target_count": 1
+      },
+      {
+        "row": [
+          "NY CITY CENTRAL PARK, NY US",
+          66.8
+        ],
+        "source_count": 1,
+        "target_count": 0
+      }
+    ]
+  },
+  "live_dashboard_links": {
+    "history": "http://127.0.0.1:5173/#/history",
+    "successful_report": "http://127.0.0.1:5173/#/reports?migration=e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+    "faulty_report": "http://127.0.0.1:5173/#/reports?migration=dd65fbda-d8fa-4c42-b0ab-9400f0c1f0cf"
+  }
+}

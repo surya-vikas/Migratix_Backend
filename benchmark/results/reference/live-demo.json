@@ -1,0 +1,14 @@
+{
+  "frontend_http": 200,
+  "health": "ok",
+  "version": "0.8.0",
+  "pipeline": "regional_sales",
+  "dependencies": 5,
+  "migration_id": "0de41524-e409-4981-963b-4f45ecce00eb",
+  "verification_id": "65bdbf94-03f9-4efe-a0d4-c601c4ece025",
+  "verification": "equivalent_for_tested_input",
+  "source_rows": 3,
+  "target_rows": 3,
+  "confidence": 98.85,
+  "report": "data/reports/migrations/migration-report-0de41524-e409-4981-963b-4f45ecce00eb.json"
+}

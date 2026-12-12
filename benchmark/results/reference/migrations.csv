@@ -1,0 +1,33 @@
+trial,pipeline,method,available,dependency_preserved,runnable_contract,operation_total,operation_emitted,migration_seconds,reason,artifact,artifact_sha256
+1,original_daily_orders,direct,False,,False,6,0,0.008843,Expected a single flat with-DAG block.,,
+1,original_daily_orders,ir,True,True,False,6,6,0.0927,,packages/ir/original_daily_orders.zip,0bbf2a27d62cc34f380384075df29dd603518d028618d8bd508a034fa65d7893
+1,original_customer_snapshot,direct,False,,False,6,0,0.00795,Expected a single flat with-DAG block.,,
+1,original_customer_snapshot,ir,True,True,False,6,6,0.069017,,packages/ir/original_customer_snapshot.zip,2d9213b8cdea60f821a027b305583ef153337aeb3c78ed9a37472c4f639b4415
+1,regional_sales,direct,False,,False,13,0,0.019447,Constructor arguments must be literal.,,
+1,regional_sales,ir,True,True,True,13,13,0.125881,,packages/ir/regional_sales.zip,b0b49465fb22e4c8283c927c785f76a61224ea93a639ce4a3f7fabf26fca0c59
+1,daily_orders_parquet,direct,True,True,True,8,8,0.079451,,packages/direct/daily_orders_parquet.zip,6978cc73d4d0197abcd81c827209fe938679bbb219a92e812cfdb804fad4e63c
+1,daily_orders_parquet,ir,True,True,True,8,8,0.095219,,packages/ir/daily_orders_parquet.zip,553bb462c3e7b6c07e66579afb845993d1f6c4564a37c0ba53941d81019b7d63
+1,customer_snapshot_parquet,direct,True,True,True,6,6,0.089331,,packages/direct/customer_snapshot_parquet.zip,0f38bc232c6705a240e7d7d44cc2035de2cb794685018a786f0ee92377ef7a14
+1,customer_snapshot_parquet,ir,True,True,True,6,6,0.097837,,packages/ir/customer_snapshot_parquet.zip,713d1d70933d5c714aab2253686b70402a15c626a803116087d4f315cfa90e8d
+1,spark_public_people,direct,True,True,True,4,4,0.082828,,packages/direct/spark_public_people.zip,1e0e544c9951619c3289610ffe31f37e5c806603107b5a809ccba4e4de868687
+1,spark_public_people,ir,True,True,True,4,4,0.092188,,packages/ir/spark_public_people.zip,d542fcafc0f78346721fc7f2a5e66e249df475248eee1b1f30a1a7d5f394c9a2
+1,spark_public_age_increment,direct,True,True,True,3,3,0.120485,,packages/direct/spark_public_age_increment.zip,9d291674ba2e7e4d9f02361cce1e534b4ab7cb5fb2cd24cdb4b0a7eecbe62b46
+1,spark_public_age_increment,ir,True,True,True,3,3,0.088841,,packages/ir/spark_public_age_increment.zip,09346e18acfd1e163f62ae8e8a2a1a5e42eca86ad83223b25f2b947b7cf71994
+1,unsupported_deduplicate,direct,True,True,True,4,4,0.081447,,packages/direct/unsupported_deduplicate.zip,9afb807d904c783f8823d5cb6a790875d24550b26fc6a47959ec7eeee5290f50
+1,unsupported_deduplicate,ir,False,True,False,4,0,0.087687,,packages/ir/unsupported_deduplicate.zip,308d45e221662d7424205ccafcc6e735ce572d34dfefd94375f22753de114f53
+2,original_daily_orders,ir,True,True,False,6,6,0.071935,,packages/ir/original_daily_orders.zip,0bbf2a27d62cc34f380384075df29dd603518d028618d8bd508a034fa65d7893
+2,original_daily_orders,direct,False,,False,6,0,0.004958,Expected a single flat with-DAG block.,,
+2,original_customer_snapshot,ir,True,True,False,6,6,0.060115,,packages/ir/original_customer_snapshot.zip,2d9213b8cdea60f821a027b305583ef153337aeb3c78ed9a37472c4f639b4415
+2,original_customer_snapshot,direct,False,,False,6,0,0.007343,Expected a single flat with-DAG block.,,
+2,regional_sales,ir,True,True,True,13,13,0.10248,,packages/ir/regional_sales.zip,b0b49465fb22e4c8283c927c785f76a61224ea93a639ce4a3f7fabf26fca0c59
+2,regional_sales,direct,False,,False,13,0,0.009971,Constructor arguments must be literal.,,
+2,daily_orders_parquet,ir,True,True,True,8,8,0.073893,,packages/ir/daily_orders_parquet.zip,553bb462c3e7b6c07e66579afb845993d1f6c4564a37c0ba53941d81019b7d63
+2,daily_orders_parquet,direct,True,True,True,8,8,0.058725,,packages/direct/daily_orders_parquet.zip,6978cc73d4d0197abcd81c827209fe938679bbb219a92e812cfdb804fad4e63c
+2,customer_snapshot_parquet,ir,True,True,True,6,6,0.081657,,packages/ir/customer_snapshot_parquet.zip,713d1d70933d5c714aab2253686b70402a15c626a803116087d4f315cfa90e8d
+2,customer_snapshot_parquet,direct,True,True,True,6,6,0.067367,,packages/direct/customer_snapshot_parquet.zip,0f38bc232c6705a240e7d7d44cc2035de2cb794685018a786f0ee92377ef7a14
+2,spark_public_people,ir,True,True,True,4,4,0.083953,,packages/ir/spark_public_people.zip,d542fcafc0f78346721fc7f2a5e66e249df475248eee1b1f30a1a7d5f394c9a2
+2,spark_public_people,direct,True,True,True,4,4,0.107477,,packages/direct/spark_public_people.zip,1e0e544c9951619c3289610ffe31f37e5c806603107b5a809ccba4e4de868687
+2,spark_public_age_increment,ir,True,True,True,3,3,0.109218,,packages/ir/spark_public_age_increment.zip,09346e18acfd1e163f62ae8e8a2a1a5e42eca86ad83223b25f2b947b7cf71994
+2,spark_public_age_increment,direct,True,True,True,3,3,0.090564,,packages/direct/spark_public_age_increment.zip,9d291674ba2e7e4d9f02361cce1e534b4ab7cb5fb2cd24cdb4b0a7eecbe62b46
+2,unsupported_deduplicate,ir,False,True,False,4,0,0.081125,,packages/ir/unsupported_deduplicate.zip,308d45e221662d7424205ccafcc6e735ce572d34dfefd94375f22753de114f53
+2,unsupported_deduplicate,direct,True,True,True,4,4,0.096354,,packages/direct/unsupported_deduplicate.zip,9afb807d904c783f8823d5cb6a790875d24550b26fc6a47959ec7eeee5290f50

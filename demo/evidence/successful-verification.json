@@ -1,0 +1,253 @@
+{
+  "report_version": "1.0",
+  "id": "d146f655-60e4-4f66-827f-e7bec020e40f",
+  "created_at": "2026-12-07T19:13:38.424063Z",
+  "pipeline": "regional_sales",
+  "engine": "local_pyspark",
+  "spark_version": "4.1.1",
+  "request": {
+    "mode": "case",
+    "dataset": "public",
+    "fault": null,
+    "migration_job_id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+    "strategy": "auto"
+  },
+  "candidate_migration_job_id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+  "verified_migration_job_id": "e210a43b-5b10-4b2e-b375-5e7a635f85d4",
+  "rules": {
+    "strategy": "auto",
+    "exact_max_rows": 2000,
+    "partitions": 4,
+    "sample_limit": 6,
+    "check_nullability": true,
+    "column_order_matters": true,
+    "require_row_order": false,
+    "position_column": null
+  },
+  "status": "equivalent_for_tested_input",
+  "cases": [
+    {
+      "id": "public-baseline",
+      "dataset": "public",
+      "fault": null,
+      "expected_on_fixture": "equivalent_for_tested_input",
+      "status": "equivalent_for_tested_input",
+      "duration_seconds": 16.095,
+      "input_fingerprints": {
+        "orders.csv": "09bf76feab584dc0e3aab7eeba705c84752835c4aa417548f57c0011ab4dbe08",
+        "regions.json": "715dcc35c26928ad835b2d48cf2f9dd28dba821d63d60cc2628ff1357dcd3ebb"
+      },
+      "outputs": [
+        {
+          "output": "regional_sales",
+          "status": "equivalent_for_tested_input",
+          "strategy": "exact",
+          "source_rows": 3,
+          "target_rows": 3,
+          "source_schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "region",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "total_sales",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "target_schema": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "region",
+                "type": "string",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "total_sales",
+                "type": "double",
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          },
+          "source_only_rows": 0,
+          "target_only_rows": 0,
+          "duplicate_multiplicity_differences": 0,
+          "differences": [],
+          "row_samples": [],
+          "source_operations": [
+            {
+              "operation": "read_csv",
+              "file": "regional_sales_transform.py",
+              "line": 6,
+              "expression": "spark.read.option(\"header\", True).csv(\"data/datasets/orders.csv\")"
+            },
+            {
+              "operation": "read_json",
+              "file": "regional_sales_transform.py",
+              "line": 7,
+              "expression": "spark.read.format(\"json\").load(\"data/datasets/regions.json\")"
+            },
+            {
+              "operation": "select",
+              "file": "regional_sales_transform.py",
+              "line": 10,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")"
+            },
+            {
+              "operation": "filter",
+              "file": "regional_sales_transform.py",
+              "line": 11,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")"
+            },
+            {
+              "operation": "cast",
+              "file": "regional_sales_transform.py",
+              "line": 12,
+              "expression": "F.col(\"amount\").cast(\"double\")"
+            },
+            {
+              "operation": "set_column",
+              "file": "regional_sales_transform.py",
+              "line": 12,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))"
+            },
+            {
+              "operation": "handle_nulls",
+              "file": "regional_sales_transform.py",
+              "line": 13,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})"
+            },
+            {
+              "operation": "join",
+              "file": "regional_sales_transform.py",
+              "line": 14,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")"
+            },
+            {
+              "operation": "drop_columns",
+              "file": "regional_sales_transform.py",
+              "line": 15,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")"
+            },
+            {
+              "operation": "group",
+              "file": "regional_sales_transform.py",
+              "line": 16,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")"
+            },
+            {
+              "operation": "aggregate",
+              "file": "regional_sales_transform.py",
+              "line": 17,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))"
+            },
+            {
+              "operation": "sort",
+              "file": "regional_sales_transform.py",
+              "line": 18,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))\n    .orderBy(\"region\")"
+            },
+            {
+              "operation": "write_parquet",
+              "file": "regional_sales_transform.py",
+              "line": 20,
+              "expression": "result.write.mode(\"overwrite\").parquet(\"data/generated/regional_sales\")"
+            }
+          ],
+          "target_operations": [
+            {
+              "operation": "read_csv",
+              "file": "regional_sales_transform.py",
+              "line": 6,
+              "expression": "spark.read.option(\"header\", True).csv(\"data/datasets/orders.csv\")"
+            },
+            {
+              "operation": "read_json",
+              "file": "regional_sales_transform.py",
+              "line": 7,
+              "expression": "spark.read.format(\"json\").load(\"data/datasets/regions.json\")"
+            },
+            {
+              "operation": "select",
+              "file": "regional_sales_transform.py",
+              "line": 10,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")"
+            },
+            {
+              "operation": "filter",
+              "file": "regional_sales_transform.py",
+              "line": 11,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")"
+            },
+            {
+              "operation": "cast",
+              "file": "regional_sales_transform.py",
+              "line": 12,
+              "expression": "F.col(\"amount\").cast(\"double\")"
+            },
+            {
+              "operation": "set_column",
+              "file": "regional_sales_transform.py",
+              "line": 12,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))"
+            },
+            {
+              "operation": "handle_nulls",
+              "file": "regional_sales_transform.py",
+              "line": 13,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})"
+            },
+            {
+              "operation": "join",
+              "file": "regional_sales_transform.py",
+              "line": 14,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")"
+            },
+            {
+              "operation": "drop_columns",
+              "file": "regional_sales_transform.py",
+              "line": 15,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")"
+            },
+            {
+              "operation": "group",
+              "file": "regional_sales_transform.py",
+              "line": 16,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")"
+            },
+            {
+              "operation": "aggregate",
+              "file": "regional_sales_transform.py",
+              "line": 17,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))"
+            },
+            {
+              "operation": "sort",
+              "file": "regional_sales_transform.py",
+              "line": 18,
+              "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))\n    .orderBy(\"region\")"
+            },
+            {
+              "operation": "write_parquet",
+              "file": "regional_sales_transform.py",
+              "line": 20,
+              "expression": "result.write.mode(\"overwrite\").parquet(\"data/generated/regional_sales\")"
+            }
+          ]
+        }
+      ],
+      "message": null
+    }
+  ],
+  "experiment": null,
+  "message": null
+}

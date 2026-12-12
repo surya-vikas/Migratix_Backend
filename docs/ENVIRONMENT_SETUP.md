@@ -1,30 +1,25 @@
-# Phase 0 environment
+# Environment setup
 
-## Machine and toolchain
-
-Inspected on 7 December 2026. The host is Windows 11 Home Single Language x64, version 10.0.26300, on an Intel Core i7-1360P with 16 logical processors and 15.69 GiB of RAM. The C: volume had 697.27 GiB free at inspection. Windows reported 1.65 GiB of free RAM at the first sample. Run Spark and Airflow checks in separate sessions, with only one active check at a time.
+## Requirements
 
 | Component | Environment and version |
 | --- | --- |
-| Windows Python and pip | Python 3.13.15 and pip 26.2.1, existing |
-| Git and VS Code | Git 2.55.0.windows.4 and VS Code 1.148.0 x64, existing |
-| Node.js and npm | Node.js 24.19.0 LTS and npm 11.17.0, existing |
-| Windows Java | Microsoft OpenJDK 17.0.20, existing |
-| Linux | WSL 2.7.12.0, Ubuntu 26.04 LTS x86_64, existing |
-| Project Python, pip, and virtualenv | Ubuntu Python 3.14.4, pip 26.3, and virtualenv 21.16.0 |
-| Linux Java | Eclipse Temurin JRE 17.0.21.1+2, user-local |
-| SQLite and AST | SQLite 3.46.1 and Python standard-library `ast` |
-| Python packages | Exact direct dependencies in [requirements.txt](../requirements.txt) |
-| Frontend packages | Exact direct dependencies in [package.json](../frontend/package.json), resolved dependencies in the npm lockfile |
+| Component | Requirement |
+| --- | --- |
+| Python | 3.10 or newer; the project pins its direct dependencies in [requirements.txt](../requirements.txt) |
+| Java | Java 17 for local PySpark verification |
+| Local Spark environment | Ubuntu or another POSIX environment; WSL2 Ubuntu is supported |
+| Dashboard | Node.js 24 and npm; dependencies are pinned by the frontend lockfile |
+| Databricks | A workspace and credentials are needed only when deploying generated jobs |
 
-Docker was unavailable on the inspected path. WSL already provided Ubuntu for local Airflow and Spark. Before setup, Ubuntu had Python and SQLite but lacked `pip`, `ensurepip`, and Java. Airflow and PySpark were absent from the checked Python installations. No existing project virtual environment was found. Java for Linux, the Python virtual environment, and Airflow state live under `~/.local/share/etl-migration`. Git was initialized inside the project because Git originally discovered the repository at the Windows user-profile root.
+Docker and an Airflow scheduler are not required for the local demonstration. The parser reads DAG source statically. Local verification runs PySpark; Databricks runtime behavior still needs validation in a Databricks workspace.
 
 ## Reproduce the installation
 
 From Ubuntu Bash, in the checkout:
 
 ```bash
-cd '/mnt/c/Users/Admin/Desktop/Major Project'
+cd /path/to/Migratix_Backend
 state="$HOME/.local/share/etl-migration"
 mkdir -p "$state/java17"
 curl -fsSL https://bootstrap.pypa.io/virtualenv.pyz -o "$state/virtualenv.pyz"
@@ -45,8 +40,8 @@ Download the Linux x64 Temurin 17 JRE tarball into `$state`, verify its SHA-256 
 From Windows PowerShell, in the checkout:
 
 ```powershell
-Set-Location 'C:\Users\Admin\Desktop\Major Project'
-npm.cmd --prefix frontend ci
+Set-Location 'C:\path\to\Migratix_Frontend'
+npm.cmd ci
 ```
 
 ## Activate and start
@@ -54,7 +49,7 @@ npm.cmd --prefix frontend ci
 From PowerShell, launch `wsl -d Ubuntu`, then run:
 
 ```bash
-cd '/mnt/c/Users/Admin/Desktop/Major Project'
+cd /path/to/Migratix_Backend
 source tools/phase0/activate.sh
 ```
 

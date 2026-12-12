@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "id": "4ae544a4-cc38-4ed6-8b0c-278c5a828776",
+  "created_at": "2026-12-07T19:14:06.361579Z",
+  "updated_at": "2026-12-07T19:14:37.782511Z",
+  "request": {
+    "pipeline_id": null,
+    "retry_limit": 0,
+    "exercise_fault": "aggregation",
+    "dataset": "public"
+  },
+  "retry_limit": 0,
+  "status": "needs_review",
+  "pipeline_id": "27624336-8743-4cd5-87c6-cd04254a39a7",
+  "pipeline_key": "regional_sales",
+  "stages": [
+    {
+      "name": "analyze",
+      "status": "complete",
+      "attempt": null,
+      "started_at": "2026-12-07T19:14:06.477127Z",
+      "finished_at": "2026-12-07T19:14:06.902695Z",
+      "message": null
+    },
+    {
+      "name": "generate_ir",
+      "status": "complete",
+      "attempt": null,
+      "started_at": "2026-12-07T19:14:06.959491Z",
+      "finished_at": "2026-12-07T19:14:07.055861Z",
+      "message": null
+    },
+    {
+      "name": "validate_ir",
+      "status": "complete",
+      "attempt": null,
+      "started_at": "2026-12-07T19:14:07.114687Z",
+      "finished_at": "2026-12-07T19:14:07.172244Z",
+      "message": null
+    },
+    {
+      "name": "validate_ir",
+      "status": "complete",
+      "attempt": 1,
+      "started_at": "2026-12-07T19:14:07.235461Z",
+      "finished_at": "2026-12-07T19:14:07.339146Z",
+      "message": "Validated the registered rehearsal mutation separately from the source IR."
+    },
+    {
+      "name": "generate_target",
+      "status": "complete",
+      "attempt": 1,
+      "started_at": "2026-12-07T19:14:07.391836Z",
+      "finished_at": "2026-12-07T19:14:08.280974Z",
+      "message": null
+    },
+    {
+      "name": "execute",
+      "status": "complete",
+      "attempt": 1,
+      "started_at": "2026-12-07T19:14:08.365772Z",
+      "finished_at": "2026-12-07T19:14:37.330670Z",
+      "message": null
+    },
+    {
+      "name": "verify",
+      "status": "complete",
+      "attempt": 1,
+      "started_at": "2026-12-07T19:14:37.395412Z",
+      "finished_at": "2026-12-07T19:14:37.454527Z",
+      "message": "Verification result: not equivalent."
+    },
+    {
+      "name": "recommend",
+      "status": "complete",
+      "attempt": 1,
+      "started_at": "2026-12-07T19:14:37.529800Z",
+      "finished_at": "2026-12-07T19:14:37.585438Z",
+      "message": null
+    },
+    {
+      "name": "report",
+      "status": "complete",
+      "attempt": null,
+      "started_at": "2026-12-07T19:14:37.645146Z",
+      "finished_at": "2026-12-07T19:14:37.715106Z",
+      "message": "Saved the run, stage history, attempts, and available evidence."
+    }
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "candidate": "fault_rehearsal",
+      "migration_id": "dd65fbda-d8fa-4c42-b0ab-9400f0c1f0cf",
+      "verification_id": "ca4adcd5-25b3-44dd-8dd8-44da8b729cce",
+      "status": "not_equivalent",
+      "verification_status": "not_equivalent",
+      "confidence": {
+        "formula_version": "1.0",
+        "score": 49.0,
+        "raw_score": 73.85,
+        "cap_reason": "Observed output mismatch",
+        "factors": [
+          {
+            "factor": "Supported operations",
+            "weight": 30,
+            "observed_fraction": 1.0,
+            "evidence": "13 of 13 assessed operations are supported or supported with warnings."
+          },
+          {
+            "factor": "Dependency preservation",
+            "weight": 20,
+            "observed_fraction": 1.0,
+            "evidence": "Target retained 5 observed dependencies."
+          },
+          {
+            "factor": "Transformation mapping",
+            "weight": 20,
+            "observed_fraction": 0.9423076923076923,
+            "evidence": "Emitted supported mappings receive full credit. Mappings with warnings receive 0.75 credit."
+          },
+          {
+            "factor": "Verification",
+            "weight": 25,
+            "observed_fraction": 0.0,
+            "evidence": "not_equivalent"
+          },
+          {
+            "factor": "Unsupported behavior",
+            "weight": 5,
+            "observed_fraction": 1.0,
+            "evidence": "0 of 5 tasks require review or are unsupported."
+          }
+        ]
+      },
+      "suggestions": [
+        {
+          "code": "restore_aggregation",
+          "title": "Restore the registered source mapping",
+          "action": "Restore the source aggregate function and its grouping expressions.",
+          "output": "regional_sales",
+          "eligible_for_retry": true,
+          "applied_in_attempt": null
+        },
+        {
+          "code": "row_values",
+          "title": "Review the differing records",
+          "action": "Use the sampled rows and operation traces to check predicates, column expressions, and aggregates.",
+          "output": "regional_sales",
+          "eligible_for_retry": false,
+          "applied_in_attempt": null
+        }
+      ],
+      "message": "Verification result: not equivalent."
+    }
+  ],
+  "activation": null,
+  "message": "A correction is available. The retry limit was zero, so the candidate was kept for review."
+}

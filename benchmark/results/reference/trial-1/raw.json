@@ -1,0 +1,2418 @@
+{
+  "comparisons": [
+    {
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.106428,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 1.28394,
+      "verification_seconds": 0.767679
+    },
+    {
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "nominal",
+      "fault": null,
+      "input_sha256": {
+        "orders.csv": "0a9f124689af83e33b27aa8a554a5587ceaceba192c854299af3fe23df5dd8bc",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.068717,
+      "oracle_source_rows": [
+        [
+          "east",
+          16.0
+        ],
+        [
+          "north",
+          1.75
+        ],
+        [
+          "west",
+          7.5
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          16.0
+        ],
+        [
+          "north",
+          1.75
+        ],
+        [
+          "west",
+          7.5
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 0.933808,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 0.959256,
+      "verification_seconds": 0.521352
+    },
+    {
+      "artifact": "packages/faults/edge-filter_operator.zip",
+      "artifact_sha256": "8afb27ad3031535c7cbd33e785c4ce9f6cb269c21d99dd0bd0cd1d8d2ff32beb",
+      "comparison": {
+        "differences": [
+          {
+            "category": "row_count",
+            "column": null,
+            "message": "Output row counts differ.",
+            "source": 3,
+            "target": 2
+          },
+          {
+            "category": "row_values",
+            "column": null,
+            "message": "Full-row multisets differ.",
+            "source": 3,
+            "target": 2
+          }
+        ],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [
+          {
+            "row": [
+              "east",
+              28.75
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "east",
+              80.0
+            ],
+            "source_count": 0,
+            "target_count": 1
+          },
+          {
+            "row": [
+              "north",
+              6.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "west",
+              0.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "west",
+              7.5
+            ],
+            "source_count": 0,
+            "target_count": 1
+          }
+        ],
+        "source_only_rows": 3,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": "exact",
+        "target_only_rows": 2,
+        "target_operations": [],
+        "target_rows": 2,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "filter_operator",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.076992,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          80.0
+        ],
+        [
+          "west",
+          7.5
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 0.913982,
+      "verification_seconds": 0.513431
+    },
+    {
+      "artifact": "packages/faults/edge-missing_transformation.zip",
+      "artifact_sha256": "9f1c9ebb598e9dfd7cc26ca7bea37ccc98ff917a3f279fedb89f3cb7d1eb05d0",
+      "comparison": {
+        "differences": [
+          {
+            "category": "row_values",
+            "column": null,
+            "message": "Full-row multisets differ.",
+            "source": 2,
+            "target": 2
+          }
+        ],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [
+          {
+            "row": [
+              "east",
+              108.75
+            ],
+            "source_count": 0,
+            "target_count": 1
+          },
+          {
+            "row": [
+              "east",
+              28.75
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "west",
+              0.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "west",
+              7.5
+            ],
+            "source_count": 0,
+            "target_count": 1
+          }
+        ],
+        "source_only_rows": 2,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": "exact",
+        "target_only_rows": 2,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "missing_transformation",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.049904,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          108.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          7.5
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 0.715342,
+      "verification_seconds": 0.456027
+    },
+    {
+      "artifact": "packages/faults/edge-join_condition.zip",
+      "artifact_sha256": "b8d15bfc0785f02dbeb2e7e2233b192add95e80aac8647d2dac82904790bae9b",
+      "comparison": {
+        "differences": [
+          {
+            "category": "row_count",
+            "column": null,
+            "message": "Output row counts differ.",
+            "source": 3,
+            "target": 0
+          },
+          {
+            "category": "row_values",
+            "column": null,
+            "message": "Full-row multisets differ.",
+            "source": 3,
+            "target": 0
+          }
+        ],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [
+          {
+            "row": [
+              "east",
+              28.75
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "north",
+              6.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "west",
+              0.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          }
+        ],
+        "source_only_rows": 3,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 0,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "join_condition",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.083432,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 1.113429,
+      "verification_seconds": 0.733985
+    },
+    {
+      "artifact": "packages/faults/edge-aggregation.zip",
+      "artifact_sha256": "381712fd8f4308fcbf6f70deac1206ad325ebda0f3420a68643c87040dc3b734",
+      "comparison": {
+        "differences": [
+          {
+            "category": "row_values",
+            "column": null,
+            "message": "Full-row multisets differ.",
+            "source": 2,
+            "target": 2
+          }
+        ],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [
+          {
+            "row": [
+              "east",
+              12.75
+            ],
+            "source_count": 0,
+            "target_count": 1
+          },
+          {
+            "row": [
+              "east",
+              28.75
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "north",
+              4.25
+            ],
+            "source_count": 0,
+            "target_count": 1
+          },
+          {
+            "row": [
+              "north",
+              6.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          }
+        ],
+        "source_only_rows": 2,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": "exact",
+        "target_only_rows": 2,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "aggregation",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.085513,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          12.75
+        ],
+        [
+          "north",
+          4.25
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 1.203679,
+      "verification_seconds": 0.563096
+    },
+    {
+      "artifact": "packages/faults/edge-type_conversion.zip",
+      "artifact_sha256": "4f0575ecd3ffdc2c1b1c8c0bd3a6d8c255d9716862cf15f645a08400f8059062",
+      "comparison": {
+        "differences": [
+          {
+            "category": "data_type",
+            "column": "total_sales",
+            "message": "Output data type differs.",
+            "source": "double",
+            "target": "decimal(22,1)"
+          }
+        ],
+        "duplicate_multiplicity_differences": null,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": null,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": null,
+        "target_only_rows": null,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "decimal(22,1)"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "type_conversion",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.123779,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          "28.9"
+        ],
+        [
+          "north",
+          "6.1"
+        ],
+        [
+          "west",
+          "0.0"
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 1.290543,
+      "verification_seconds": 0.290368
+    },
+    {
+      "artifact": "packages/faults/edge-missing_column.zip",
+      "artifact_sha256": "14c46799729462753c22e562866be863ac88096e16c4ed6f3ee8195eedc79519",
+      "comparison": {
+        "differences": [
+          {
+            "category": "column_names",
+            "column": null,
+            "message": "Output column names differ.",
+            "source": [
+              "region",
+              "total_sales"
+            ],
+            "target": [
+              "region"
+            ]
+          }
+        ],
+        "duplicate_multiplicity_differences": null,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": null,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": null,
+        "target_only_rows": null,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "missing_column",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.137614,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east"
+        ],
+        [
+          "north"
+        ],
+        [
+          "west"
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 1.115595,
+      "verification_seconds": 0.228995
+    },
+    {
+      "artifact": "packages/faults/edge-null_handling.zip",
+      "artifact_sha256": "9c5f1c88a17e4a66350692b54c2d8f1eccf478198694d0f4da64963d8ef0451a",
+      "comparison": {
+        "differences": [
+          {
+            "category": "row_values",
+            "column": null,
+            "message": "Full-row multisets differ.",
+            "source": 1,
+            "target": 1
+          }
+        ],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [
+          {
+            "row": [
+              "west",
+              0.0
+            ],
+            "source_count": 1,
+            "target_count": 0
+          },
+          {
+            "row": [
+              "west",
+              198.0
+            ],
+            "source_count": 0,
+            "target_count": 1
+          }
+        ],
+        "source_only_rows": 1,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "not_equivalent",
+        "strategy": "exact",
+        "target_only_rows": 1,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": "null_handling",
+      "input_sha256": {
+        "orders.csv": "bdab4915247a4f5394db1d94c58f5345a465849d5b3bce51864813fa6a405f5e",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": false,
+      "oracle_seconds": 0.056229,
+      "oracle_source_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          0.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          28.75
+        ],
+        [
+          "north",
+          6.0
+        ],
+        [
+          "west",
+          198.0
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 7.468893,
+      "status": "not_equivalent",
+      "target_seconds": 0.851404,
+      "verification_seconds": 0.531606
+    },
+    {
+      "artifact": "packages/faults/nominal-missing_transformation.zip",
+      "artifact_sha256": "9f1c9ebb598e9dfd7cc26ca7bea37ccc98ff917a3f279fedb89f3cb7d1eb05d0",
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total_sales",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "nominal",
+      "fault": "missing_transformation",
+      "input_sha256": {
+        "orders.csv": "0a9f124689af83e33b27aa8a554a5587ceaceba192c854299af3fe23df5dd8bc",
+        "regions.json": "08c4ae44b74cb955404738210149a96d86575c2c55235b3bd2a5b4263626f78d"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.090584,
+      "oracle_source_rows": [
+        [
+          "east",
+          16.0
+        ],
+        [
+          "north",
+          1.75
+        ],
+        [
+          "west",
+          7.5
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          16.0
+        ],
+        [
+          "north",
+          1.75
+        ],
+        [
+          "west",
+          7.5
+        ]
+      ],
+      "pipeline": "regional_sales",
+      "source_seconds": 0.933808,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 0.881373,
+      "verification_seconds": 0.660227
+    },
+    {
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "orders.csv": "2275a8e53480824a46ccd04a9bc23373c78edd3a342e308bccd2d0b6d229999e"
+      },
+      "method": "direct",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.09066,
+      "oracle_source_rows": [
+        [
+          "east",
+          15.75
+        ],
+        [
+          "west",
+          15.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          15.75
+        ],
+        [
+          "west",
+          15.0
+        ]
+      ],
+      "pipeline": "daily_orders_parquet",
+      "source_seconds": 0.817071,
+      "status": "not_assessed",
+      "target_seconds": 0.653959
+    },
+    {
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 2,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 2,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "total",
+              "nullable": true,
+              "type": "double"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "orders.csv": "2275a8e53480824a46ccd04a9bc23373c78edd3a342e308bccd2d0b6d229999e"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.070971,
+      "oracle_source_rows": [
+        [
+          "east",
+          15.75
+        ],
+        [
+          "west",
+          15.0
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "east",
+          15.75
+        ],
+        [
+          "west",
+          15.0
+        ]
+      ],
+      "pipeline": "daily_orders_parquet",
+      "source_seconds": 0.817071,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 0.558508,
+      "verification_seconds": 0.504851
+    },
+    {
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "accounts.json": "a0ea6244310f563cfb46e178c142df540501dfd5542605d40ea42db23f66b6e8",
+        "customers.json": "55a3b32fed9db78d9d316fa8ab11c20d377239b646b7f01d84067cdca8840a34"
+      },
+      "method": "direct",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.063386,
+      "oracle_source_rows": [
+        [
+          1,
+          "east"
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          3,
+          null
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          1,
+          "east"
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          3,
+          null
+        ]
+      ],
+      "pipeline": "customer_snapshot_parquet",
+      "source_seconds": 0.696995,
+      "status": "not_assessed",
+      "target_seconds": 0.596319
+    },
+    {
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "id",
+              "nullable": true,
+              "type": "long"
+            },
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "id",
+              "nullable": true,
+              "type": "long"
+            },
+            {
+              "metadata": {},
+              "name": "region",
+              "nullable": true,
+              "type": "string"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "accounts.json": "a0ea6244310f563cfb46e178c142df540501dfd5542605d40ea42db23f66b6e8",
+        "customers.json": "55a3b32fed9db78d9d316fa8ab11c20d377239b646b7f01d84067cdca8840a34"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.065971,
+      "oracle_source_rows": [
+        [
+          1,
+          "east"
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          3,
+          null
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          1,
+          "east"
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          3,
+          null
+        ]
+      ],
+      "pipeline": "customer_snapshot_parquet",
+      "source_seconds": 0.696995,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 0.497816,
+      "verification_seconds": 0.622762
+    },
+    {
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "people.json": "31ed904598e21077fd8f473497bc76ee78fa2426715a98b0868233a7def9a8dc"
+      },
+      "method": "direct",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.061249,
+      "oracle_source_rows": [
+        [
+          "Andy",
+          30
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "Andy",
+          30
+        ]
+      ],
+      "pipeline": "spark_public_people",
+      "source_seconds": 0.45605,
+      "status": "not_assessed",
+      "target_seconds": 0.406061
+    },
+    {
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 1,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "name",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "age",
+              "nullable": true,
+              "type": "long"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 1,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "name",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "age",
+              "nullable": true,
+              "type": "long"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "people.json": "31ed904598e21077fd8f473497bc76ee78fa2426715a98b0868233a7def9a8dc"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.059543,
+      "oracle_source_rows": [
+        [
+          "Andy",
+          30
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "Andy",
+          30
+        ]
+      ],
+      "pipeline": "spark_public_people",
+      "source_seconds": 0.45605,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 0.326805,
+      "verification_seconds": 0.647213
+    },
+    {
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "people.json": "31ed904598e21077fd8f473497bc76ee78fa2426715a98b0868233a7def9a8dc"
+      },
+      "method": "direct",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.050921,
+      "oracle_source_rows": [
+        [
+          "Andy",
+          31
+        ],
+        [
+          "Justin",
+          20
+        ],
+        [
+          "Michael",
+          null
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "Andy",
+          31
+        ],
+        [
+          "Justin",
+          20
+        ],
+        [
+          "Michael",
+          null
+        ]
+      ],
+      "pipeline": "spark_public_age_increment",
+      "source_seconds": 0.366907,
+      "status": "not_assessed",
+      "target_seconds": 0.328015
+    },
+    {
+      "comparison": {
+        "differences": [],
+        "duplicate_multiplicity_differences": 0,
+        "output": "output",
+        "row_samples": [],
+        "source_only_rows": 0,
+        "source_operations": [],
+        "source_rows": 3,
+        "source_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "name",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "age_next",
+              "nullable": true,
+              "type": "long"
+            }
+          ],
+          "type": "struct"
+        },
+        "status": "equivalent_for_tested_input",
+        "strategy": "exact",
+        "target_only_rows": 0,
+        "target_operations": [],
+        "target_rows": 3,
+        "target_schema": {
+          "fields": [
+            {
+              "metadata": {},
+              "name": "name",
+              "nullable": true,
+              "type": "string"
+            },
+            {
+              "metadata": {},
+              "name": "age_next",
+              "nullable": true,
+              "type": "long"
+            }
+          ],
+          "type": "struct"
+        }
+      },
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "people.json": "31ed904598e21077fd8f473497bc76ee78fa2426715a98b0868233a7def9a8dc"
+      },
+      "method": "ir",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.052786,
+      "oracle_source_rows": [
+        [
+          "Andy",
+          31
+        ],
+        [
+          "Justin",
+          20
+        ],
+        [
+          "Michael",
+          null
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          "Andy",
+          31
+        ],
+        [
+          "Justin",
+          20
+        ],
+        [
+          "Michael",
+          null
+        ]
+      ],
+      "pipeline": "spark_public_age_increment",
+      "source_seconds": 0.366907,
+      "status": "equivalent_for_tested_input",
+      "target_seconds": 0.304664,
+      "verification_seconds": 0.473104
+    },
+    {
+      "dataset": "edge",
+      "fault": null,
+      "input_sha256": {
+        "duplicates.json": "d25735ed456c6907e11a3ee829cdc14c5500c1d3fe1047a1447fab5cc861688c"
+      },
+      "method": "direct",
+      "oracle_equivalent": true,
+      "oracle_seconds": 0.052444,
+      "oracle_source_rows": [
+        [
+          1,
+          "a"
+        ],
+        [
+          2,
+          "b"
+        ]
+      ],
+      "oracle_target_rows": [
+        [
+          1,
+          "a"
+        ],
+        [
+          2,
+          "b"
+        ]
+      ],
+      "pipeline": "unsupported_deduplicate",
+      "source_seconds": 0.618122,
+      "status": "not_assessed",
+      "target_seconds": 0.367904
+    }
+  ],
+  "migrations": [
+    {
+      "available": false,
+      "dependency_preserved": null,
+      "method": "direct",
+      "migration_seconds": 0.008843,
+      "operation_emitted": 0,
+      "operation_total": 6,
+      "pipeline": "original_daily_orders",
+      "reason": "Expected a single flat with-DAG block.",
+      "runnable_contract": false
+    },
+    {
+      "artifact": "packages/ir/original_daily_orders.zip",
+      "artifact_sha256": "0bbf2a27d62cc34f380384075df29dd603518d028618d8bd508a034fa65d7893",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.0927,
+      "operation_emitted": 6,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "create_dataset",
+          "operation_id": "summarize_orders:op:1:1",
+          "status": "supported",
+          "task_id": "summarize_orders"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "filter",
+          "operation_id": "summarize_orders:op:1:2",
+          "status": "supported",
+          "task_id": "summarize_orders"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "group",
+          "operation_id": "summarize_orders:op:1:3",
+          "status": "supported",
+          "task_id": "summarize_orders"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "aggregate",
+          "operation_id": "summarize_orders:op:1:4",
+          "status": "supported",
+          "task_id": "summarize_orders"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "sort",
+          "operation_id": "summarize_orders:op:1:5",
+          "status": "supported",
+          "task_id": "summarize_orders"
+        },
+        {
+          "emitted": true,
+          "message": "The Spark action is preserved. Its return value stays local to the Python task.",
+          "operation": "action",
+          "operation_id": "summarize_orders:op:1:6",
+          "status": "supported_with_warning",
+          "task_id": "summarize_orders"
+        }
+      ],
+      "operation_total": 6,
+      "pipeline": "original_daily_orders",
+      "runnable_contract": false,
+      "warnings": [
+        {
+          "code": "operation_mapping",
+          "message": "The Spark action is preserved. Its return value stays local to the Python task.",
+          "operation_id": "summarize_orders:op:1:6",
+          "task_id": "summarize_orders"
+        }
+      ]
+    },
+    {
+      "available": false,
+      "dependency_preserved": null,
+      "method": "direct",
+      "migration_seconds": 0.00795,
+      "operation_emitted": 0,
+      "operation_total": 6,
+      "pipeline": "original_customer_snapshot",
+      "reason": "Expected a single flat with-DAG block.",
+      "runnable_contract": false
+    },
+    {
+      "artifact": "packages/ir/original_customer_snapshot.zip",
+      "artifact_sha256": "2d9213b8cdea60f821a027b305583ef153337aeb3c78ed9a37472c4f639b4415",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.069017,
+      "operation_emitted": 6,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "create_dataset",
+          "operation_id": "select_active_customers:op:1:1",
+          "status": "supported",
+          "task_id": "select_active_customers"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "create_dataset",
+          "operation_id": "select_active_customers:op:1:2",
+          "status": "supported",
+          "task_id": "select_active_customers"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "join",
+          "operation_id": "select_active_customers:op:1:3",
+          "status": "supported",
+          "task_id": "select_active_customers"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "filter",
+          "operation_id": "select_active_customers:op:1:4",
+          "status": "supported",
+          "task_id": "select_active_customers"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "sort",
+          "operation_id": "select_active_customers:op:1:5",
+          "status": "supported",
+          "task_id": "select_active_customers"
+        },
+        {
+          "emitted": true,
+          "message": "The Spark action is preserved. Its return value stays local to the Python task.",
+          "operation": "action",
+          "operation_id": "select_active_customers:op:1:6",
+          "status": "supported_with_warning",
+          "task_id": "select_active_customers"
+        }
+      ],
+      "operation_total": 6,
+      "pipeline": "original_customer_snapshot",
+      "runnable_contract": false,
+      "warnings": [
+        {
+          "code": "operation_mapping",
+          "message": "The Spark action is preserved. Its return value stays local to the Python task.",
+          "operation_id": "select_active_customers:op:1:6",
+          "task_id": "select_active_customers"
+        }
+      ]
+    },
+    {
+      "available": false,
+      "dependency_preserved": null,
+      "method": "direct",
+      "migration_seconds": 0.019447,
+      "operation_emitted": 0,
+      "operation_total": 13,
+      "pipeline": "regional_sales",
+      "reason": "Constructor arguments must be literal.",
+      "runnable_contract": false
+    },
+    {
+      "artifact": "packages/ir/regional_sales.zip",
+      "artifact_sha256": "b0b49465fb22e4c8283c927c785f76a61224ea93a639ce4a3f7fabf26fca0c59",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.125881,
+      "operation_emitted": 13,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_csv",
+          "operation_id": "aggregate:op:1:2",
+          "status": "supported_with_warning",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_json",
+          "operation_id": "aggregate:op:1:4",
+          "status": "supported_with_warning",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "select",
+          "operation_id": "aggregate:op:1:5",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "filter",
+          "operation_id": "aggregate:op:1:6",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "cast",
+          "operation_id": "aggregate:op:1:7",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "set_column",
+          "operation_id": "aggregate:op:1:8",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "handle_nulls",
+          "operation_id": "aggregate:op:1:9",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "join",
+          "operation_id": "aggregate:op:1:10",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "drop_columns",
+          "operation_id": "aggregate:op:1:11",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "group",
+          "operation_id": "aggregate:op:1:12",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "aggregate",
+          "operation_id": "aggregate:op:1:13",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "sort",
+          "operation_id": "aggregate:op:1:14",
+          "status": "supported",
+          "task_id": "aggregate"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "write_parquet",
+          "operation_id": "aggregate:op:1:16",
+          "status": "supported_with_warning",
+          "task_id": "aggregate"
+        }
+      ],
+      "operation_total": 13,
+      "pipeline": "regional_sales",
+      "runnable_contract": true,
+      "warnings": [
+        {
+          "code": "command_context",
+          "message": "The command equivalent runs in the target Python context without Airflow output handling.",
+          "operation_id": null,
+          "task_id": "preflight.announce"
+        },
+        {
+          "code": "command_context",
+          "message": "The command equivalent runs in the target Python context without Airflow output handling.",
+          "operation_id": null,
+          "task_id": "preflight.ready"
+        },
+        {
+          "code": "command_context",
+          "message": "The command equivalent runs in the target Python context without Airflow output handling.",
+          "operation_id": null,
+          "task_id": "audit"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "aggregate:op:1:2",
+          "task_id": "aggregate"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "aggregate:op:1:4",
+          "task_id": "aggregate"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "aggregate:op:1:16",
+          "task_id": "aggregate"
+        }
+      ]
+    },
+    {
+      "artifact": "packages/direct/daily_orders_parquet.zip",
+      "artifact_sha256": "6978cc73d4d0197abcd81c827209fe938679bbb219a92e812cfdb804fad4e63c",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "direct",
+      "migration_seconds": 0.079451,
+      "operation_emitted": 8,
+      "operation_total": 8,
+      "pipeline": "daily_orders_parquet",
+      "runnable_contract": true
+    },
+    {
+      "artifact": "packages/ir/daily_orders_parquet.zip",
+      "artifact_sha256": "553bb462c3e7b6c07e66579afb845993d1f6c4564a37c0ba53941d81019b7d63",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.095219,
+      "operation_emitted": 8,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_csv",
+          "operation_id": "transform:op:1:2",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "filter",
+          "operation_id": "transform:op:1:3",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "cast",
+          "operation_id": "transform:op:1:4",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "set_column",
+          "operation_id": "transform:op:1:5",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "group",
+          "operation_id": "transform:op:1:6",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "aggregate",
+          "operation_id": "transform:op:1:7",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "select",
+          "operation_id": "transform:op:1:8",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "write_parquet",
+          "operation_id": "transform:op:1:10",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        }
+      ],
+      "operation_total": 8,
+      "pipeline": "daily_orders_parquet",
+      "runnable_contract": true,
+      "warnings": [
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:2",
+          "task_id": "transform"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:10",
+          "task_id": "transform"
+        }
+      ]
+    },
+    {
+      "artifact": "packages/direct/customer_snapshot_parquet.zip",
+      "artifact_sha256": "0f38bc232c6705a240e7d7d44cc2035de2cb794685018a786f0ee92377ef7a14",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "direct",
+      "migration_seconds": 0.089331,
+      "operation_emitted": 6,
+      "operation_total": 6,
+      "pipeline": "customer_snapshot_parquet",
+      "runnable_contract": true
+    },
+    {
+      "artifact": "packages/ir/customer_snapshot_parquet.zip",
+      "artifact_sha256": "713d1d70933d5c714aab2253686b70402a15c626a803116087d4f315cfa90e8d",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.097837,
+      "operation_emitted": 6,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_json",
+          "operation_id": "transform:op:1:1",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_json",
+          "operation_id": "transform:op:1:2",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "join",
+          "operation_id": "transform:op:1:3",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "filter",
+          "operation_id": "transform:op:1:4",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "select",
+          "operation_id": "transform:op:1:5",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "write_parquet",
+          "operation_id": "transform:op:1:7",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        }
+      ],
+      "operation_total": 6,
+      "pipeline": "customer_snapshot_parquet",
+      "runnable_contract": true,
+      "warnings": [
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:1",
+          "task_id": "transform"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:2",
+          "task_id": "transform"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:7",
+          "task_id": "transform"
+        }
+      ]
+    },
+    {
+      "artifact": "packages/direct/spark_public_people.zip",
+      "artifact_sha256": "1e0e544c9951619c3289610ffe31f37e5c806603107b5a809ccba4e4de868687",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "direct",
+      "migration_seconds": 0.082828,
+      "operation_emitted": 4,
+      "operation_total": 4,
+      "pipeline": "spark_public_people",
+      "runnable_contract": true
+    },
+    {
+      "artifact": "packages/ir/spark_public_people.zip",
+      "artifact_sha256": "d542fcafc0f78346721fc7f2a5e66e249df475248eee1b1f30a1a7d5f394c9a2",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.092188,
+      "operation_emitted": 4,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_json",
+          "operation_id": "transform:op:1:1",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "filter",
+          "operation_id": "transform:op:1:2",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "select",
+          "operation_id": "transform:op:1:3",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "write_parquet",
+          "operation_id": "transform:op:1:5",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        }
+      ],
+      "operation_total": 4,
+      "pipeline": "spark_public_people",
+      "runnable_contract": true,
+      "warnings": [
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:1",
+          "task_id": "transform"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:5",
+          "task_id": "transform"
+        }
+      ]
+    },
+    {
+      "artifact": "packages/direct/spark_public_age_increment.zip",
+      "artifact_sha256": "9d291674ba2e7e4d9f02361cce1e534b4ab7cb5fb2cd24cdb4b0a7eecbe62b46",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "direct",
+      "migration_seconds": 0.120485,
+      "operation_emitted": 3,
+      "operation_total": 3,
+      "pipeline": "spark_public_age_increment",
+      "runnable_contract": true
+    },
+    {
+      "artifact": "packages/ir/spark_public_age_increment.zip",
+      "artifact_sha256": "09346e18acfd1e163f62ae8e8a2a1a5e42eca86ad83223b25f2b947b7cf71994",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.088841,
+      "operation_emitted": 3,
+      "operation_mappings": [
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_json",
+          "operation_id": "transform:op:1:1",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": null,
+          "operation": "select",
+          "operation_id": "transform:op:1:2",
+          "status": "supported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": true,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "write_parquet",
+          "operation_id": "transform:op:1:4",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        }
+      ],
+      "operation_total": 3,
+      "pipeline": "spark_public_age_increment",
+      "runnable_contract": true,
+      "warnings": [
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:1",
+          "task_id": "transform"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:4",
+          "task_id": "transform"
+        }
+      ]
+    },
+    {
+      "artifact": "packages/direct/unsupported_deduplicate.zip",
+      "artifact_sha256": "9afb807d904c783f8823d5cb6a790875d24550b26fc6a47959ec7eeee5290f50",
+      "available": true,
+      "dependency_preserved": true,
+      "method": "direct",
+      "migration_seconds": 0.081447,
+      "operation_emitted": 4,
+      "operation_total": 4,
+      "pipeline": "unsupported_deduplicate",
+      "runnable_contract": true
+    },
+    {
+      "artifact": "packages/ir/unsupported_deduplicate.zip",
+      "artifact_sha256": "308d45e221662d7424205ccafcc6e735ce572d34dfefd94375f22753de114f53",
+      "available": false,
+      "dependency_preserved": true,
+      "method": "ir",
+      "migration_seconds": 0.087687,
+      "operation_emitted": 0,
+      "operation_mappings": [
+        {
+          "emitted": false,
+          "message": "This operation was excluded from the normalized IR.",
+          "operation": "unmapped_source_operation",
+          "operation_id": "source-issue-3",
+          "status": "unsupported",
+          "task_id": "transform"
+        },
+        {
+          "emitted": false,
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation": "read_json",
+          "operation_id": "transform:op:1:1",
+          "status": "supported_with_warning",
+          "task_id": "transform"
+        }
+      ],
+      "operation_total": 4,
+      "pipeline": "unsupported_deduplicate",
+      "runnable_contract": false,
+      "warnings": [
+        {
+          "code": "unsupported_spark_operation",
+          "message": "Source analysis reported a limitation. Review the original source and IR.",
+          "operation_id": null,
+          "task_id": "transform"
+        },
+        {
+          "code": "unresolved_transformation_call",
+          "message": "Source analysis reported a limitation. Review the original source and IR.",
+          "operation_id": null,
+          "task_id": "transform"
+        },
+        {
+          "code": "unsupported_operation",
+          "message": "Source analysis reported a limitation. Review the original source and IR.",
+          "operation_id": null,
+          "task_id": "transform"
+        },
+        {
+          "code": "operation_mapping",
+          "message": "Review the source path for target accessibility. The generated task parameter preserves it verbatim.",
+          "operation_id": "transform:op:1:1",
+          "task_id": "transform"
+        },
+        {
+          "code": "no_terminal_action",
+          "message": "The source has no observed action or persisted output. Spark may leave its transformations unevaluated.",
+          "operation_id": null,
+          "task_id": "transform"
+        },
+        {
+          "code": "manual_task_placeholder",
+          "message": "The task is a blocking placeholder. Its dependency links were retained.",
+          "operation_id": null,
+          "task_id": "transform"
+        }
+      ]
+    }
+  ],
+  "spark_start_seconds": 5.942796,
+  "spark_version": "4.1.1",
+  "trial": 1,
+  "unevaluated_contracts": [
+    {
+      "method": "ir",
+      "pipeline": "original_daily_orders",
+      "reason": "TaskFlow return has no exported XCom contract."
+    },
+    {
+      "method": "ir",
+      "pipeline": "original_customer_snapshot",
+      "reason": "TaskFlow return has no exported XCom contract."
+    }
+  ]
+}

@@ -1,0 +1,1079 @@
+{
+  "id": "4525b107-305a-4a43-87db-ed22145d0c3b",
+  "filename": "regional_sales_dag.py",
+  "scripts": [
+    "regional_sales_transform.py"
+  ],
+  "created_at": "2026-12-07T19:13:37.243676Z",
+  "parsed_at": "2026-12-07T19:13:37.455308Z",
+  "analysis": {
+    "schema_version": 1,
+    "lineage_version": 2,
+    "valid": true,
+    "complete": true,
+    "dag": {
+      "id": "regional_sales",
+      "schedule": "@daily",
+      "schedule_expression": "'@daily'",
+      "description": "Aggregate completed sales by region.",
+      "start_date_expression": "datetime(2026, 1, 1, tzinfo=timezone.utc)",
+      "catchup": false,
+      "tags": [
+        "sales"
+      ],
+      "source": {
+        "file": "regional_sales_dag.py",
+        "line": 11,
+        "column": 0,
+        "end_line": 31,
+        "end_column": 35
+      },
+      "configuration": {
+        "positional": [],
+        "keywords": {
+          "dag_id": "'regional_sales'",
+          "description": "'Aggregate completed sales by region.'",
+          "schedule": "'@daily'",
+          "start_date": "datetime(2026, 1, 1, tzinfo=timezone.utc)",
+          "catchup": "False",
+          "tags": "['sales']"
+        },
+        "unpacked": []
+      }
+    },
+    "tasks": [
+      {
+        "id": "start",
+        "operator": "EmptyOperator",
+        "group": null,
+        "supported": true,
+        "parameters": {
+          "positional": [],
+          "keywords": {
+            "task_id": "'start'"
+          },
+          "unpacked": []
+        },
+        "source": {
+          "file": "regional_sales_dag.py",
+          "line": 19,
+          "column": 12,
+          "end_line": 19,
+          "end_column": 42
+        },
+        "definition_parameters": null,
+        "inputs": [],
+        "outputs": [],
+        "transformations": []
+      },
+      {
+        "id": "preflight.announce",
+        "operator": "BashOperator",
+        "group": "preflight",
+        "supported": true,
+        "parameters": {
+          "positional": [],
+          "keywords": {
+            "task_id": "'announce'",
+            "bash_command": "'echo starting'"
+          },
+          "unpacked": []
+        },
+        "source": {
+          "file": "regional_sales_dag.py",
+          "line": 21,
+          "column": 19,
+          "end_line": 21,
+          "end_column": 81
+        },
+        "definition_parameters": null,
+        "inputs": [],
+        "outputs": [],
+        "transformations": []
+      },
+      {
+        "id": "preflight.ready",
+        "operator": "BashOperator",
+        "group": "preflight",
+        "supported": true,
+        "parameters": {
+          "positional": [],
+          "keywords": {
+            "task_id": "'ready'",
+            "bash_command": "'true'"
+          },
+          "unpacked": []
+        },
+        "source": {
+          "file": "regional_sales_dag.py",
+          "line": 22,
+          "column": 16,
+          "end_line": 22,
+          "end_column": 66
+        },
+        "definition_parameters": null,
+        "inputs": [],
+        "outputs": [],
+        "transformations": []
+      },
+      {
+        "id": "audit",
+        "operator": "BashOperator",
+        "group": null,
+        "supported": true,
+        "parameters": {
+          "positional": [],
+          "keywords": {
+            "task_id": "'audit'",
+            "bash_command": "'pwd'"
+          },
+          "unpacked": []
+        },
+        "source": {
+          "file": "regional_sales_dag.py",
+          "line": 25,
+          "column": 12,
+          "end_line": 25,
+          "end_column": 61
+        },
+        "definition_parameters": null,
+        "inputs": [],
+        "outputs": [],
+        "transformations": []
+      },
+      {
+        "id": "aggregate",
+        "operator": "SparkSubmitOperator",
+        "group": null,
+        "supported": true,
+        "parameters": {
+          "positional": [],
+          "keywords": {
+            "task_id": "'aggregate'",
+            "application": "'regional_sales_transform.py'"
+          },
+          "unpacked": []
+        },
+        "source": {
+          "file": "regional_sales_dag.py",
+          "line": 26,
+          "column": 16,
+          "end_line": 29,
+          "end_column": 5
+        },
+        "definition_parameters": null,
+        "inputs": [
+          {
+            "format": "csv",
+            "paths": [
+              "data/datasets/orders.csv"
+            ],
+            "path_expression": "'data/datasets/orders.csv'",
+            "options": {
+              "header": "True"
+            }
+          },
+          {
+            "format": "json",
+            "paths": [
+              "data/datasets/regions.json"
+            ],
+            "path_expression": "'data/datasets/regions.json'",
+            "options": {}
+          }
+        ],
+        "outputs": [
+          {
+            "format": "parquet",
+            "paths": [
+              "data/generated/regional_sales"
+            ],
+            "path_expression": "'data/generated/regional_sales'",
+            "options": {
+              "mode": "'overwrite'"
+            }
+          }
+        ],
+        "transformations": [
+          {
+            "file": "regional_sales_transform.py",
+            "callable": null,
+            "operations": [
+              {
+                "name": "read.option",
+                "expression": "spark.read.option('header', True)",
+                "parameters": {
+                  "positional": [
+                    "'header'",
+                    "True"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 6,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 6,
+                  "column": 9,
+                  "end_line": 6,
+                  "end_column": 42
+                },
+                "original_expression": "spark.read.option(\"header\", True)",
+                "original_parameters": {
+                  "positional": [
+                    "\"header\"",
+                    "True"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": null,
+                "output": null,
+                "location": null,
+                "symbols": {},
+                "io_calls": []
+              },
+              {
+                "name": "read.csv",
+                "expression": "spark.read.option('header', True).csv('data/datasets/orders.csv')",
+                "parameters": {
+                  "positional": [
+                    "'data/datasets/orders.csv'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 6,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 6,
+                  "column": 9,
+                  "end_line": 6,
+                  "end_column": 74
+                },
+                "original_expression": "spark.read.option(\"header\", True).csv(\"data/datasets/orders.csv\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"data/datasets/orders.csv\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [],
+                "output": "dataset",
+                "location": {
+                  "format": "csv",
+                  "paths": [
+                    "data/datasets/orders.csv"
+                  ],
+                  "path_expression": "'data/datasets/orders.csv'",
+                  "options": {
+                    "header": "True"
+                  }
+                },
+                "symbols": {},
+                "io_calls": [
+                  {
+                    "method": "option",
+                    "parameters": {
+                      "positional": [
+                        "\"header\"",
+                        "True"
+                      ],
+                      "keywords": {},
+                      "unpacked": []
+                    },
+                    "symbols": {}
+                  }
+                ]
+              },
+              {
+                "name": "read.format",
+                "expression": "spark.read.format('json')",
+                "parameters": {
+                  "positional": [
+                    "'json'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 7,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 7,
+                  "column": 10,
+                  "end_line": 7,
+                  "end_column": 35
+                },
+                "original_expression": "spark.read.format(\"json\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"json\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": null,
+                "output": null,
+                "location": null,
+                "symbols": {},
+                "io_calls": []
+              },
+              {
+                "name": "read.load",
+                "expression": "spark.read.format('json').load('data/datasets/regions.json')",
+                "parameters": {
+                  "positional": [
+                    "'data/datasets/regions.json'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 7,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 7,
+                  "column": 10,
+                  "end_line": 7,
+                  "end_column": 70
+                },
+                "original_expression": "spark.read.format(\"json\").load(\"data/datasets/regions.json\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"data/datasets/regions.json\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [],
+                "output": "dataset",
+                "location": {
+                  "format": "json",
+                  "paths": [
+                    "data/datasets/regions.json"
+                  ],
+                  "path_expression": "'data/datasets/regions.json'",
+                  "options": {}
+                },
+                "symbols": {},
+                "io_calls": [
+                  {
+                    "method": "format",
+                    "parameters": {
+                      "positional": [
+                        "\"json\""
+                      ],
+                      "keywords": {},
+                      "unpacked": []
+                    },
+                    "symbols": {}
+                  }
+                ]
+              },
+              {
+                "name": "select",
+                "expression": "orders.select('region_id', 'amount', 'status')",
+                "parameters": {
+                  "positional": [
+                    "'region_id'",
+                    "'amount'",
+                    "'status'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 10,
+                  "end_column": 50
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"region_id\"",
+                    "\"amount\"",
+                    "\"status\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 1,
+                    "expression": "orders"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "where",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed')",
+                "parameters": {
+                  "positional": [
+                    "F.col('status') == 'completed'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 11,
+                  "end_column": 42
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")",
+                "original_parameters": {
+                  "positional": [
+                    "F.col(\"status\") == \"completed\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 4,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  },
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "cast",
+                "expression": "F.col('amount').cast('double')",
+                "parameters": {
+                  "positional": [
+                    "'double'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 12,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 12,
+                  "column": 26,
+                  "end_line": 12,
+                  "end_column": 56
+                },
+                "original_expression": "F.col(\"amount\").cast(\"double\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"double\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "expression",
+                    "operation": null,
+                    "expression": "F.col(\"amount\")"
+                  }
+                ],
+                "output": "expression",
+                "location": null,
+                "symbols": {
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "withColumn",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double'))",
+                "parameters": {
+                  "positional": [
+                    "'amount'",
+                    "F.col('amount').cast('double')"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 12,
+                  "end_column": 57
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))",
+                "original_parameters": {
+                  "positional": [
+                    "\"amount\"",
+                    "F.col(\"amount\").cast(\"double\")"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 5,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")"
+                  },
+                  {
+                    "kind": "expression",
+                    "operation": 6,
+                    "expression": "F.col(\"amount\").cast(\"double\")"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "fillna",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double')).fillna({'amount': 0.0})",
+                "parameters": {
+                  "positional": [
+                    "{'amount': 0.0}"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 13,
+                  "end_column": 28
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})",
+                "original_parameters": {
+                  "positional": [
+                    "{\"amount\": 0.0}"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 7,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "join",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double')).fillna({'amount': 0.0}).join(regions, 'region_id', 'inner')",
+                "parameters": {
+                  "positional": [
+                    "regions",
+                    "'region_id'",
+                    "'inner'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 14,
+                  "end_column": 40
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")",
+                "original_parameters": {
+                  "positional": [
+                    "regions",
+                    "\"region_id\"",
+                    "\"inner\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 8,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})"
+                  },
+                  {
+                    "kind": "dataset",
+                    "operation": 3,
+                    "expression": "regions"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "regions": {
+                    "kind": "value",
+                    "value": 3
+                  },
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "drop",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double')).fillna({'amount': 0.0}).join(regions, 'region_id', 'inner').drop('status')",
+                "parameters": {
+                  "positional": [
+                    "'status'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 15,
+                  "end_column": 19
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"status\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 9,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "regions": {
+                    "kind": "value",
+                    "value": 3
+                  },
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "groupBy",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double')).fillna({'amount': 0.0}).join(regions, 'region_id', 'inner').drop('status').groupBy('region')",
+                "parameters": {
+                  "positional": [
+                    "'region'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 16,
+                  "end_column": 22
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"region\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 10,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "regions": {
+                    "kind": "value",
+                    "value": 3
+                  },
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "aggregate.agg",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double')).fillna({'amount': 0.0}).join(regions, 'region_id', 'inner').drop('status').groupBy('region').agg(F.sum('amount').alias('total_sales'))",
+                "parameters": {
+                  "positional": [
+                    "F.sum('amount').alias('total_sales')"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 17,
+                  "end_column": 46
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))",
+                "original_parameters": {
+                  "positional": [
+                    "F.sum(\"amount\").alias(\"total_sales\")"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 11,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "regions": {
+                    "kind": "value",
+                    "value": 3
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "orderBy",
+                "expression": "orders.select('region_id', 'amount', 'status').where(F.col('status') == 'completed').withColumn('amount', F.col('amount').cast('double')).fillna({'amount': 0.0}).join(regions, 'region_id', 'inner').drop('status').groupBy('region').agg(F.sum('amount').alias('total_sales')).orderBy('region')",
+                "parameters": {
+                  "positional": [
+                    "'region'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 10,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 10,
+                  "column": 4,
+                  "end_line": 18,
+                  "end_column": 22
+                },
+                "original_expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))\n    .orderBy(\"region\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"region\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 12,
+                    "expression": "orders.select(\"region_id\", \"amount\", \"status\")\n    .where(F.col(\"status\") == \"completed\")\n    .withColumn(\"amount\", F.col(\"amount\").cast(\"double\"))\n    .fillna({\"amount\": 0.0})\n    .join(regions, \"region_id\", \"inner\")\n    .drop(\"status\")\n    .groupBy(\"region\")\n    .agg(F.sum(\"amount\").alias(\"total_sales\"))"
+                  }
+                ],
+                "output": "dataset",
+                "location": null,
+                "symbols": {
+                  "F": {
+                    "kind": "import",
+                    "value": "pyspark.sql.functions"
+                  },
+                  "regions": {
+                    "kind": "value",
+                    "value": 3
+                  },
+                  "orders": {
+                    "kind": "value",
+                    "value": 1
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "write.mode",
+                "expression": "result.write.mode('overwrite')",
+                "parameters": {
+                  "positional": [
+                    "'overwrite'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 20,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 20,
+                  "column": 0,
+                  "end_line": 20,
+                  "end_column": 30
+                },
+                "original_expression": "result.write.mode(\"overwrite\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"overwrite\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": null,
+                "output": null,
+                "location": null,
+                "symbols": {
+                  "result": {
+                    "kind": "value",
+                    "value": 13
+                  }
+                },
+                "io_calls": []
+              },
+              {
+                "name": "write.parquet",
+                "expression": "result.write.mode('overwrite').parquet('data/generated/regional_sales')",
+                "parameters": {
+                  "positional": [
+                    "'data/generated/regional_sales'"
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "file": "regional_sales_transform.py",
+                "line": 20,
+                "source": {
+                  "file": "regional_sales_transform.py",
+                  "line": 20,
+                  "column": 0,
+                  "end_line": 20,
+                  "end_column": 71
+                },
+                "original_expression": "result.write.mode(\"overwrite\").parquet(\"data/generated/regional_sales\")",
+                "original_parameters": {
+                  "positional": [
+                    "\"data/generated/regional_sales\""
+                  ],
+                  "keywords": {},
+                  "unpacked": []
+                },
+                "inputs": [
+                  {
+                    "kind": "dataset",
+                    "operation": 13,
+                    "expression": "result.write.mode(\"overwrite\")"
+                  }
+                ],
+                "output": "dataset",
+                "location": {
+                  "format": "parquet",
+                  "paths": [
+                    "data/generated/regional_sales"
+                  ],
+                  "path_expression": "'data/generated/regional_sales'",
+                  "options": {
+                    "mode": "'overwrite'"
+                  }
+                },
+                "symbols": {
+                  "result": {
+                    "kind": "value",
+                    "value": 13
+                  }
+                },
+                "io_calls": [
+                  {
+                    "method": "mode",
+                    "parameters": {
+                      "positional": [
+                        "\"overwrite\""
+                      ],
+                      "keywords": {},
+                      "unpacked": []
+                    },
+                    "symbols": {
+                      "result": {
+                        "kind": "value",
+                        "value": 13
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "start",
+          "operator": "EmptyOperator",
+          "group": null
+        },
+        {
+          "id": "preflight.announce",
+          "operator": "BashOperator",
+          "group": "preflight"
+        },
+        {
+          "id": "preflight.ready",
+          "operator": "BashOperator",
+          "group": "preflight"
+        },
+        {
+          "id": "audit",
+          "operator": "BashOperator",
+          "group": null
+        },
+        {
+          "id": "aggregate",
+          "operator": "SparkSubmitOperator",
+          "group": null
+        }
+      ],
+      "edges": [
+        {
+          "upstream": "start",
+          "downstream": "preflight.announce"
+        },
+        {
+          "upstream": "start",
+          "downstream": "audit"
+        },
+        {
+          "upstream": "preflight.announce",
+          "downstream": "preflight.ready"
+        },
+        {
+          "upstream": "preflight.ready",
+          "downstream": "aggregate"
+        },
+        {
+          "upstream": "audit",
+          "downstream": "aggregate"
+        }
+      ],
+      "execution_order": [
+        "start",
+        "preflight.announce",
+        "audit",
+        "preflight.ready",
+        "aggregate"
+      ],
+      "stages": [
+        [
+          "start"
+        ],
+        [
+          "preflight.announce",
+          "audit"
+        ],
+        [
+          "preflight.ready"
+        ],
+        [
+          "aggregate"
+        ]
+      ],
+      "cycle": [],
+      "mermaid": "flowchart LR\n    n0[\"start\"]\n    n1[\"preflight.announce\"]\n    n2[\"preflight.ready\"]\n    n3[\"audit\"]\n    n4[\"aggregate\"]\n    n0 --> n1\n    n0 --> n3\n    n1 --> n2\n    n2 --> n4\n    n3 --> n4\n"
+    },
+    "warnings": []
+  }
+}

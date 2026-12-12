@@ -1,0 +1,139 @@
+{
+  "repeats": 2,
+  "methods": {
+    "direct": {
+      "generation": [
+        10,
+        16
+      ],
+      "executed_contracts": [
+        10,
+        16
+      ],
+      "operations": [
+        50,
+        100
+      ],
+      "oracle_equivalence": [
+        10,
+        10
+      ],
+      "migration_seconds": {
+        "n": 16,
+        "median": 0.073409,
+        "min": 0.004958,
+        "max": 0.120485
+      },
+      "target_seconds": {
+        "n": 10,
+        "median": 0.343229,
+        "min": 0.253986,
+        "max": 0.653959
+      },
+      "verification_seconds": null,
+      "matched_migration_seconds": {
+        "n": 8,
+        "median": 0.0860795,
+        "min": 0.058725,
+        "max": 0.120485
+      },
+      "matched_target_seconds": {
+        "n": 8,
+        "median": 0.343229,
+        "min": 0.253986,
+        "max": 0.653959
+      },
+      "matched_equivalence": [
+        8,
+        8
+      ]
+    },
+    "ir": {
+      "generation": [
+        14,
+        16
+      ],
+      "executed_contracts": [
+        10,
+        16
+      ],
+      "operations": [
+        92,
+        100
+      ],
+      "oracle_equivalence": [
+        10,
+        10
+      ],
+      "migration_seconds": {
+        "n": 16,
+        "median": 0.08826400000000001,
+        "min": 0.060115,
+        "max": 0.125881
+      },
+      "target_seconds": {
+        "n": 10,
+        "median": 0.378222,
+        "min": 0.220282,
+        "max": 1.28394
+      },
+      "verification_seconds": {
+        "n": 10,
+        "median": 0.4574455,
+        "min": 0.308643,
+        "max": 0.767679
+      },
+      "matched_migration_seconds": {
+        "n": 8,
+        "median": 0.0905145,
+        "min": 0.073893,
+        "max": 0.109218
+      },
+      "matched_target_seconds": {
+        "n": 8,
+        "median": 0.3481595,
+        "min": 0.220282,
+        "max": 0.558508
+      },
+      "matched_equivalence": [
+        8,
+        8
+      ]
+    }
+  },
+  "mutation_detection": {
+    "tp": 14,
+    "fp": 0,
+    "tn": 4,
+    "fn": 2,
+    "undecided": 0,
+    "precision": 1.0,
+    "recall": 0.875,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.125
+  },
+  "observed_difference_detection": {
+    "tp": 14,
+    "fp": 0,
+    "tn": 6,
+    "fn": 0,
+    "undecided": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "regional_verification_seconds": {
+    "n": 20,
+    "median": 0.4086435,
+    "min": 0.156499,
+    "max": 0.767679
+  },
+  "spark_start_seconds": {
+    "n": 2,
+    "median": 3.021014,
+    "min": 0.099232,
+    "max": 5.942796
+  },
+  "execution_failures": 0
+}
