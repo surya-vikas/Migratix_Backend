@@ -1,0 +1,10 @@
+# Backend Python dependencies
+apache-airflow==3.4.0
+delta-spark==4.3.0
+fastapi==0.162.0
+httpx==0.28.1
+pydantic==2.14.2
+python-multipart==0.0.33
+pyspark==4.1.1
+pytest==9.2.0
+uvicorn==0.54.0

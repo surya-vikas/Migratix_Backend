@@ -1,0 +1,24 @@
+[
+  {
+    "id": "daily-orders",
+    "name": "Daily orders aggregation",
+    "description": "Aggregate completed orders by region to produce daily order totals.",
+    "file_name": "daily_orders.py",
+    "tags": ["Airflow", "PySpark", "Aggregation"]
+  },
+  {
+    "id": "customer-snapshot",
+    "name": "Customer snapshot",
+    "description": "Join a customer reference table with account status and retain active customers.",
+    "file_name": "customer_snapshot.py",
+    "tags": ["Airflow", "PySpark", "Join"]
+  },
+  {
+    "id": "regional-sales",
+    "name": "Regional sales reporting",
+    "description": "Branch from initialization, submit a PySpark transformation, and publish regional Parquet aggregates.",
+    "file_name": "regional_sales_dag.py",
+    "scripts": ["regional_sales_transform.py"],
+    "tags": ["Airflow", "SparkSubmit", "Parquet"]
+  }
+]
